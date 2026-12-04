@@ -25,7 +25,7 @@ import com.example.clandestinely.data.repository.UserRepository;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
@@ -219,17 +219,20 @@ public class AuthRepository {
         return "Sign-in failed. Check your internet connection and try again.";
     }
 
-    /** Shows the Google account picker and turns the chosen account into a Firebase credential. */
+    /**
+     * Shows Google's "Sign in with Google" screen and turns the chosen account into a Firebase
+     * credential. This is the button flow: unlike the account bottom sheet it also works when the
+     * phone has no Google account yet (the user can add one here) or an account needs signing in again.
+     */
     private Task<AuthCredential> pickGoogleAccount(Activity activity) {
         TaskCompletionSource<AuthCredential> result = new TaskCompletionSource<>();
 
-        GetGoogleIdOption googleIdOption = new GetGoogleIdOption.Builder()
-                .setFilterByAuthorizedAccounts(false) // show every Google account on the phone
-                .setServerClientId(activity.getString(R.string.default_web_client_id))
+        GetSignInWithGoogleOption signInWithGoogle = new GetSignInWithGoogleOption.Builder(
+                activity.getString(R.string.default_web_client_id))
                 .build();
 
         GetCredentialRequest request = new GetCredentialRequest.Builder()
-                .addCredentialOption(googleIdOption)
+                .addCredentialOption(signInWithGoogle)
                 .build();
 
         CredentialManager.create(activity).getCredentialAsync(
@@ -241,8 +244,7 @@ public class AuthRepository {
                     @Override
                     public void onResult(GetCredentialResponse response) {
                         Credential credential = response.getCredential();
-                        if (credential instanceof CustomCredential
-                                && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(credential.getType())) {
+                        if (credential instanceof CustomCredential && isGoogleIdToken(credential.getType())) {
                             try {
                                 GoogleIdTokenCredential google = GoogleIdTokenCredential.createFrom(credential.getData());
                                 result.setResult(GoogleAuthProvider.getCredential(google.getIdToken(), null));
@@ -260,7 +262,7 @@ public class AuthRepository {
                             result.setException(new AuthException("Sign-in was cancelled.", e));
                         } else if (e instanceof NoCredentialException) {
                             result.setException(new AuthException(
-                                    "No Google account found on this phone. Add one in Settings > Accounts, or continue as guest.", e));
+                                    "Couldn't sign in with Google on this phone. Try again, or continue as guest.", e));
                         } else {
                             result.setException(new AuthException("Google sign-in failed. Please try again.", e));
                         }
@@ -268,5 +270,11 @@ public class AuthRepository {
                 });
 
         return result.getTask();
+    }
+
+    /** The button flow can return either Google ID token type; both hold the same token. */
+    private static boolean isGoogleIdToken(String type) {
+        return GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(type)
+                || GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_SIWG_CREDENTIAL.equals(type);
     }
 }

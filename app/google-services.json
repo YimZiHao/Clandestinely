@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "113689619280-s1pnic6unbd9137v8pgc7ttscl4uaatd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.clandestinely",
+            "certificate_hash": "63b107c8a338cabf7082e7a3157d535cde8ebd9f"
+          }
+        },
+        {
           "client_id": "113689619280-r5pumtn49o22fqcu334dn5i39rjdqkf8.apps.googleusercontent.com",
           "client_type": 3
         }

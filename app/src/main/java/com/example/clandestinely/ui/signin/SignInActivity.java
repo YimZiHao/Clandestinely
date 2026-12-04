@@ -9,13 +9,11 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.clandestinely.ui.theme.TextSizeHelper;
 import com.example.clandestinely.MainActivity;
 import com.example.clandestinely.R;
-import com.example.clandestinely.auth.AuthRepository;
-import com.example.clandestinely.data.model.UserProfile;
-import com.google.android.gms.tasks.Task;
 
 /**
  * First screen of the app (FR6.1): "Sign in with Google" or "Continue as guest".
@@ -29,9 +27,7 @@ public class SignInActivity extends ComponentActivity {
         super.attachBaseContext(TextSizeHelper.wrap(newBase));
     }
 
-
-    private final AuthRepository authRepository = new AuthRepository();
-
+    private SignInViewModel viewModel;
     private Button googleButton;
     private Button guestButton;
     private ProgressBar progress;
@@ -47,32 +43,27 @@ public class SignInActivity extends ComponentActivity {
         progress = findViewById(R.id.progress);
         errorText = findViewById(R.id.text_error);
 
-        googleButton.setOnClickListener(v -> signIn(authRepository.signInWithGoogle(this)));
-        guestButton.setOnClickListener(v -> signIn(authRepository.signInAsGuest()));
+        viewModel = new ViewModelProvider(this).get(SignInViewModel.class);
+        googleButton.setOnClickListener(v -> viewModel.signInWithGoogle(this));
+        guestButton.setOnClickListener(v -> viewModel.signInAsGuest());
 
-        // Signed in from last time: check the profile exists, then skip this screen.
-        // If the profile can't be loaded, resumeSession() signs the user out and we stay here.
-        if (authRepository.isSignedIn()) {
-            signIn(authRepository.resumeSession());
-        }
-    }
+        viewModel.isLoading().observe(this, this::setLoading);
+        viewModel.getError().observe(this, message -> {
+            errorText.setText(message);
+            errorText.setVisibility(message != null ? View.VISIBLE : View.GONE);
+        });
+        viewModel.isSignedIn().observe(this, signedIn -> {
+            if (signedIn) openHome();
+        });
 
-    private void signIn(Task<UserProfile> signInTask) {
-        setLoading(true);
-        signInTask
-                .addOnSuccessListener(this, profile -> openHome())
-                .addOnFailureListener(this, e -> {
-                    setLoading(false);
-                    errorText.setText(AuthRepository.friendlyMessage(e));
-                    errorText.setVisibility(View.VISIBLE);
-                });
+        // Signed in from last time: skip this screen once the profile is checked.
+        viewModel.resumeIfSignedIn();
     }
 
     private void setLoading(boolean loading) {
         googleButton.setEnabled(!loading);
         guestButton.setEnabled(!loading);
         progress.setVisibility(loading ? View.VISIBLE : View.GONE);
-        if (loading) errorText.setVisibility(View.GONE);
     }
 
     private void openHome() {

@@ -87,7 +87,8 @@
                         android:id="@+id/settings_lead_time"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none" />
+                        android:inputType="none"
+                        app:simpleItemSelectedColor="@color/dropdown_selected_item" />
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

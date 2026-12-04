@@ -41,7 +41,7 @@ import java.util.concurrent.TimeUnit;
  *
  * 1. Memory: the same request in the last hour reuses the answer (no network).
  * 2. tips_cache: a fresh English AI tip saved by another user with the same weather / time / sensitivities.
- * 3. Gemini: if signed in (not a guest), ask Gemini. 10 second timeout.
+ * 3. Gemini: if signed in (not a guest), ask Gemini. 5 second timeout (AI response time NFR).
  * 4. Every AI tip (fresh or cached) must pass TipGuardrail.
  * 5. Anything fails → the callback gets null and the screen keeps the rule-based tip.
  *
@@ -56,7 +56,7 @@ public final class AiTipRepository {
     /** Saved in tips_cache.model (max 60 characters). */
     public static final String MODEL_LABEL = MODEL_NAME + " (Firebase AI Logic) " + AiTipPrompt.PROMPT_VERSION;
 
-    private static final long TIMEOUT_SECONDS = 10;
+    private static final long TIMEOUT_SECONDS = 5;   // NFR: AI answer within 5 s, else rule tip
     /** After a failure, wait this long before asking Gemini again for the same thing. */
     private static final long RETRY_AFTER_MS = 5 * 60 * 1000L;
 

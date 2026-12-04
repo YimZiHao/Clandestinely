@@ -23,32 +23,40 @@
         android:layout_marginTop="12dp"
         android:layout_marginBottom="48dp"
         android:gravity="center"
-        android:text="Weather alerts, safety tips and sheltered routes around UM"
+        android:text="@string/sign_in_subtitle"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnBackground" />
 
+    <!-- Outlined in the theme's text colour, so it shows on both the light and dark background. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_guest"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="260dp"
         android:layout_height="wrap_content"
         android:minHeight="56dp"
-        android:text="Continue as Guest"
+        android:text="@string/sign_in_guest"
         android:textAppearance="?attr/textAppearanceLabelLarge"
-        android:textColor="@color/navy_deep"
-        app:backgroundTint="@color/mist_blue"
-        app:cornerRadius="28dp" />
+        android:textColor="?attr/colorOnBackground"
+        app:cornerRadius="28dp"
+        app:strokeColor="?attr/colorOnBackground" />
 
+    <!-- Standard "Sign in with Google" button (Google branding: white, grey border, G logo, Roboto Medium). -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_google"
+        style="@style/Onb.Button"
         android:layout_width="260dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:minHeight="56dp"
-        android:text="Continue with Google"
-        android:textAppearance="?attr/textAppearanceLabelLarge"
-        android:textColor="@color/navy_deep"
-        app:backgroundTint="@color/mist_blue"
-        app:cornerRadius="28dp" />
+        android:text="@string/sign_in_google"
+        android:textColor="#1F1F1F"
+        app:backgroundTint="@color/white"
+        app:icon="@drawable/ic_google_logo"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:iconSize="20dp"
+        app:iconTint="@null"
+        app:strokeColor="#747775"
+        app:strokeWidth="1dp" />
 
     <ProgressBar
         android:id="@+id/progress"

@@ -156,7 +156,7 @@ Weather data for this tip:
 | Max output tokens | 1024 | Room for thinking + the short JSON reply |
 | Temperature | default | Gemini 3.x ignores custom temperature (deprecated in the SDK) |
 | Safety filters | Harassment, hate, sexual: block LOW+. Dangerous content: block MEDIUM+ | Strict, but safety advice that mentions dangers (lightning, floods) is not over-blocked |
-| Timeout | 10 s | After that, the user keeps the rule tip |
+| Timeout | 5 s | After that, the user keeps the rule tip (AI response time NFR) |
 
 ## 6. Guardrails (layers)
 
@@ -195,7 +195,7 @@ A cache key is states + time slot + sensitivities. In any one hour the campus we
 | What happens | What the user sees |
 |---|---|
 | Offline | Rule tip (cache read and Gemini both fail quietly) |
-| Gemini slower than 10 s | Rule tip |
+| Gemini slower than 5 s | Rule tip |
 | Quota used up / App Check fails | Rule tip, retried after 5 min |
 | Reply blocked by safety filters | Rule tip |
 | Reply not valid JSON | Rule tip |

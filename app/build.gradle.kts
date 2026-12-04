@@ -19,6 +19,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Shared debug key, so every teammate's debug build has the same SHA-1.
+    // Google sign-in only works for SHA-1s registered in Firebase, and each Android Studio
+    // makes its own key by default. Debug only: not used for release builds.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore") // standard debug passwords and alias
+        }
+    }
+
     buildTypes {
         release {
             optimization {
