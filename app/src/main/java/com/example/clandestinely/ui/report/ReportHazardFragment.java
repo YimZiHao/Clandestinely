@@ -33,7 +33,6 @@ import com.google.firebase.firestore.GeoPoint;
 public class ReportHazardFragment extends Fragment {
 
     private TextView tvLocation;
-    private ImageView imgPhotoPreview;
     private Spinner spinnerCategory;
     private Button btnSubmit;
     private FusedLocationProviderClient fusedClient;
@@ -51,15 +50,6 @@ public class ReportHazardFragment extends Fragment {
                     fetchLocation();
                 } else if (tvLocation != null) {
                     tvLocation.setText(R.string.report_location_denied);
-                }
-            });
-
-    // Opens the gallery and gives back the picture the user chose
-    private final ActivityResultLauncher<PickVisualMediaRequest> photoPickerLauncher =
-            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-                if (uri != null && imgPhotoPreview != null) {
-                    photoUri = uri;
-                    imgPhotoPreview.setImageURI(uri);
                 }
             });
 
@@ -83,16 +73,9 @@ public class ReportHazardFragment extends Fragment {
         repository = new HazardRepository();
 
         tvLocation = view.findViewById(R.id.tvLocation);
-        imgPhotoPreview = view.findViewById(R.id.imgPhotoPreview);
         spinnerCategory = view.findViewById(R.id.spinnerCategory);
         btnSubmit = view.findViewById(R.id.btnSubmit);
-        Button btnAddPhoto = view.findViewById(R.id.btnAddPhoto);
         Button btnGetLocation = view.findViewById(R.id.btnGetLocation);
-
-        btnAddPhoto.setOnClickListener(v -> photoPickerLauncher.launch(
-                new PickVisualMediaRequest.Builder()
-                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
-                        .build()));
 
         btnGetLocation.setOnClickListener(v -> {
             boolean granted = ContextCompat.checkSelfPermission(
@@ -171,9 +154,7 @@ public class ReportHazardFragment extends Fragment {
     private void resetForm() {
         latitude = null;
         longitude = null;
-        photoUri = null;
         tvLocation.setText(R.string.report_location_none);
-        imgPhotoPreview.setImageResource(android.R.drawable.ic_menu_gallery);
         spinnerCategory.setSelection(0);
         btnSubmit.setEnabled(true);
     }

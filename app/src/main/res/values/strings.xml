@@ -21,6 +21,7 @@
     <string name="summary_haze_unhealthy">🌫️ Haze: unhealthy air</string>
     <string name="nav_forecast">Forecast</string>
     <string name="nav_route">Route</string>
+    <string name="nav_ai_chat">AI Chat</string>
     <string name="nav_report">Report</string>
     <string name="nav_profile">Profile</string>
 

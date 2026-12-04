@@ -32,22 +32,6 @@
             android:layout_marginTop="8dp"
             android:entries="@array/hazard_categories" />
 
-        <ImageView
-            android:id="@+id/imgPhotoPreview"
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:layout_marginTop="24dp"
-            android:contentDescription="Hazard photo preview"
-            android:scaleType="centerCrop"
-            android:src="@android:drawable/ic_menu_gallery" />
-
-        <Button
-            android:id="@+id/btnAddPhoto"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/report_add_photo" />
-
         <TextView
             android:id="@+id/tvLocation"
             android:layout_width="wrap_content"

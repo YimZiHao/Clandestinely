@@ -12,6 +12,11 @@
         android:title="@string/nav_route" />
 
     <item
+        android:id="@+id/nav_ai_chat"
+        android:icon="@drawable/ic_ai_chat"
+        android:title="@string/nav_ai_chat" />
+
+    <item
         android:id="@+id/nav_report"
         android:icon="@drawable/ic_report"
         android:title="@string/nav_report" />
