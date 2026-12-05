@@ -101,7 +101,6 @@
     <string name="alert_thunderstorm">⛈️ Kemungkinan ribut petir dalam %1$d minit</string>
 
     <!-- M4 Route screen -->
-    <string name="route_summary">%1$d tempat · %2$d laluan</string>
     <string name="route_load_failed">Tidak dapat muat naik peta kampus: %1$s</string>
     <string name="route_not_verified">belum disahkan</string>
 
