@@ -53,9 +53,19 @@
     <string name="alert_thunderstorm">⛈️ Thunderstorm expected within %1$d minutes</string>
 
     <!-- M4 Route screen -->
-    <string name="route_summary">%1$d places · %2$d paths</string>
     <string name="route_load_failed">Could not load the campus map: %1$s</string>
     <string name="route_not_verified">not verified yet</string>
+    <string name="route_from">From</string>
+    <string name="route_to">To</string>
+    <string name="route_pick_hint">Choose where you\'re starting and where you\'re going</string>
+    <string name="route_mode_fastest">Fastest</string>
+    <string name="route_mode_shadiest">Shadiest</string>
+    <string name="route_mode_driest">Driest</string>
+    <string name="route_result">%1$s: %2$s m · about %3$d min walk</string>
+    <string name="route_result_roofed">%1$s · %2$s m roofed</string>
+    <string name="route_result_shade">%1$s · %2$d%% shade</string>
+    <string name="route_same_place">You\'re already there. Pick a different destination.</string>
+    <string name="route_not_found">No walking route found between these places</string>
 
     <!-- M5 Report screen -->
     <string name="report_title">Report a hazard</string>
