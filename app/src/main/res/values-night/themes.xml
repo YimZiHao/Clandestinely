@@ -21,6 +21,7 @@
 
         <item name="android:fontFamily">@font/abhaya_libre_regular</item>
         <item name="fontFamily">@font/abhaya_libre_regular</item>
+        <item name="android:textColorPrimary">@color/text_main</item>
 
         <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Cuaca.HeadlineLarge</item>
         <item name="textAppearanceLabelLarge">@style/TextAppearance.Cuaca.LabelLarge</item>

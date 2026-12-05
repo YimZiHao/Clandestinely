@@ -13,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="Welcome to\nCuacaUM!"
+        android:text="@string/sign_in_welcome"
         android:textAppearance="?attr/textAppearanceHeadlineLarge"
         android:textColor="?attr/colorOnBackground" />
 

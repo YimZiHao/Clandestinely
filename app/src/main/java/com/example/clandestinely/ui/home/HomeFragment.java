@@ -6,10 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -29,18 +26,6 @@ import java.util.List;
 public class HomeFragment extends Fragment {
 
     private TextView textTemperature, textFeelsLike, textHumidity, textRainChance, textAqi, textLastUpdated, textSummary;
-    private String pendingPhoneNumber;
-
-    private final ActivityResultLauncher<String> requestPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-                if (isGranted) {
-                    EmergencyInfo.startCallIntent(this, pendingPhoneNumber);
-                } else if (pendingPhoneNumber != null && isAdded()) {
-                    EmergencyInfo.startDialIntent(this, pendingPhoneNumber);
-                } else if (isAdded()) {
-                    Toast.makeText(requireContext(), "Permission DENIED", Toast.LENGTH_SHORT).show();
-                }
-            });
 
     @Nullable
     @Override
@@ -66,12 +51,11 @@ public class HomeFragment extends Fragment {
 
         // 3. Update the screen whenever new weather arrives
         viewModel.getWeather().observe(getViewLifecycleOwner(), this::showWeather);
+        viewModel.getHourly().observe(getViewLifecycleOwner(), CurrentWeatherStates::updateHourly); // M3: next hours for the Gemini tip
 
-        // 3. Delegate Emergency & Calling Features to EmergencyInfo
-        EmergencyInfo.setupEmergencyFeatures(this, view, phoneNumber -> {
-            pendingPhoneNumber = phoneNumber;
-            EmergencyInfo.makePhoneCall(this, requestPermissionLauncher, phoneNumber);
-        });
+        // 4. Delegate Emergency & Calling Features to EmergencyInfo
+        EmergencyInfo.setupEmergencyFeatures(this, view, phoneNumber ->
+                EmergencyInfo.startDialIntent(this, phoneNumber));
     }
 
     private void showWeather(CurrentWeather w) {
@@ -92,7 +76,7 @@ public class HomeFragment extends Fragment {
         textLastUpdated.setText(getString(R.string.home_last_updated, time));
 
         List<String> states = WeatherClassifier.classify(w);
-        CurrentWeatherStates.update(states);   // M3: tips follow the live weather
+        CurrentWeatherStates.update(states, w);   // M3: tips follow the live weather (numbers go to Gemini)
         String state = WeatherClassifier.mostSevere(states);
         textSummary.setText(summaryFor(state));
     }

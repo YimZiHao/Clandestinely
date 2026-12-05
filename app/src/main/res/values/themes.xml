@@ -16,12 +16,13 @@
         <item name="colorOutline">@color/navy_mid</item>
         <item name="colorError">@color/brick_red</item>
         <item name="colorOnError">@color/white</item>
-        <item name="android:statusBarColor">@color/mist_blue</item>
-        <item name="android:navigationBarColor">@color/mist_blue</item>
+        <item name="android:statusBarColor">@color/bg_panel</item>
+        <item name="android:navigationBarColor">@color/bg_panel</item>
         <item name="android:windowLightStatusBar">true</item>
 
         <item name="android:fontFamily">@font/abhaya_libre_regular</item>
         <item name="fontFamily">@font/abhaya_libre_regular</item>
+        <item name="android:textColorPrimary">@color/text_main</item>
 
         <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Cuaca.HeadlineLarge</item>
         <item name="textAppearanceLabelLarge">@style/TextAppearance.Cuaca.LabelLarge</item>

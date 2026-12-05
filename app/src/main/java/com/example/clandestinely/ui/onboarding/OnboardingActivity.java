@@ -20,6 +20,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.example.clandestinely.ui.theme.TextSizeHelper;
 import com.example.clandestinely.R;
 import com.example.clandestinely.ui.signin.SignInActivity;
 import com.google.android.material.tabs.TabLayout;
@@ -30,6 +31,13 @@ import com.google.android.material.tabs.TabLayoutMediator;
  * location and notification permissions. After that it is skipped and goes straight to sign-in.
  */
 public class OnboardingActivity extends AppCompatActivity {
+
+    /** M6: applies the text size setting (normal / large) to this screen. */
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(TextSizeHelper.wrap(newBase));
+    }
+
 
     // Same preferences file as ThemeHelper, so all app settings live in one place.
     private static final String PREFS = "settings";

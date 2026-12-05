@@ -4,21 +4,21 @@
     <item
         android:id="@+id/nav_forecast"
         android:icon="@drawable/ic_forecast"
-        android:title="Forecast" />
+        android:title="@string/nav_forecast" />
 
     <item
         android:id="@+id/nav_route"
         android:icon="@drawable/ic_route"
-        android:title="Route" />
+        android:title="@string/nav_route" />
 
     <item
         android:id="@+id/nav_report"
         android:icon="@drawable/ic_report"
-        android:title="Report" />
+        android:title="@string/nav_report" />
 
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
-        android:title="Profile" />
+        android:title="@string/nav_profile" />
 
 </menu>

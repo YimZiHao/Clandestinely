@@ -3,7 +3,6 @@ package com.example.clandestinely.data.repository;
 import androidx.annotation.NonNull;
 
 import com.example.clandestinely.data.model.AlertPrefs;
-import com.example.clandestinely.data.model.Health;
 import com.example.clandestinely.data.model.Schema;
 import com.example.clandestinely.data.model.UserProfile;
 import com.example.clandestinely.data.model.UserSettings;
@@ -29,8 +28,9 @@ import java.util.Map;
  *     .addOnFailureListener(e -> { ... });
  * </pre>
  *
- * Settings and alert preferences live on the phone first (SharedPreferences), so they work
- * offline. Call {@link #saveSettings} whenever they change, to back them up for signed-in users.
+ * Alert preferences are saved with {@link #saveSettings} for signed-in users. Language, text size
+ * and theme are phone settings (LanguageHelper, TextSizeHelper, ThemeHelper), so the
+ * settings.language / settings.textSize fields here are no longer kept up to date.
  */
 public class UserRepository {
 
@@ -105,10 +105,13 @@ public class UserRepository {
         return update(profile.getUid(), changes);
     }
 
-    /** FR6.2: health sensitivities. */
-    public Task<Void> updateHealth(@NonNull String uid, @NonNull Health health) {
+    /**
+     * FR6.2: changes one health flag (a Health.FIELD_* name) and leaves the others as they are,
+     * so a phone that doesn't know the other flags can't reset them.
+     */
+    public Task<Void> updateHealthFlag(@NonNull String uid, @NonNull String field, boolean value) {
         Map<String, Object> changes = new HashMap<>();
-        changes.put("health", health);
+        changes.put("health." + field, value);
         return update(uid, changes);
     }
 

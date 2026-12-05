@@ -13,7 +13,6 @@
     <string name="home_aqi_unavailable">AQI tidak boleh diakses</string>
     <string name="home_last_updated">Dikemas kini %1$s</string>
     <string name="summary_normal">☀️ Tiada amaran cuaca pada masa sekarang</string>
-    <string name="summary_rain">🌧️ Kemungkingan besar hujan pada jam ini</string>
     <string name="summary_thunderstorm">⛈️ Ribut petir di kampus</string>
     <string name="summary_heat">🥵 Sangat panas di luar</string>
     <string name="summary_haze_sensitive">😷 Jerebu: tidak sihat untuk kumpulan yang sensitif</string>
@@ -25,7 +24,6 @@
     <string name="forecast_daily">Ramalan Harian</string>
     <string name="forecast_hour">%1$s</string>
     <string name="forecast_temperature">%1$.0f°</string>
-    <string name="forecast_feels_like">FRasa seperti %1$.0f°</string>
 
     <!-- M1 Forecast cards -->
     <string name="emoji_normal">☀️</string>
@@ -43,11 +41,36 @@
     <string name="alert_channel_name">Amaran cuaca</string>
     <string name="alert_channel_description">Amaran hujan, ribut petir, cuaca panas dan jerebu untuk kampus UM</string>
     <string name="alert_title">Amaran cuaca</string>
-    <string name="alert_rain">🌧️ Kemungkingan hujan dalam %1$d minit</string>
-    <string name="alert_thunderstorm">⛈️ Kemunkingan ribut petir dalam %1$d minit</string>
 
     <!-- M4 Route screen -->
     <string name="route_summary">%1$d tempat · %2$d laluan</string>
     <string name="route_load_failed">Tidak dapat muat naik peta kampus: %1$s</string>
     <string name="route_not_verified">belum disahkan</string>
+
+    <!-- M7 Emergency SOPs -->
+    <string name="emergency_call_999">HUBUNGI 999</string>
+    <string name="emergency_directory_title">"Direktori Kecemasan UM &amp; Pantai "</string>
+    <string name="emergency_directory_title_desc">"Direktori Kecemasan U M &amp; Pantai "</string>
+    <string name="emergency_ambulance_name">Talian Kecemasan Ambulans PPUM / UMMC</string>
+    <string name="emergency_ambulance_detail">03-7949 2898 • Cedera parah &amp; panahan kilat</string>
+    <string name="emergency_ambulance_call">HUBUNGI AMBULANS</string>
+    <string name="emergency_clinic_detail">"03-7967 3212 • Rawatan perubatan kampus "</string>
+    <string name="emergency_clinic_call">Hubungi Klinik</string>
+    <string name="emergency_bomba_name">Bomba (Kebakaran &amp; Penyelamat)</string>
+    <string name="emergency_bomba_detail">03-2282 4444 • Banjir kilat &amp; kenderaan terperangkap</string>
+    <string name="emergency_bomba_call">Hubungi Bomba</string>
+    <string name="emergency_jpphb_name">JPPHB (Bahagian Estet &amp; Kemudahan UM)</string>
+    <string name="emergency_jpphb_name_desc">JPPHB (Bahagian Estet &amp; Kemudahan U M)</string>
+    <string name="emergency_jpphb_detail">03-7967 3999 • Pokok tumbang &amp; kerosakan fasiliti (8am–5pm)</string>
+    <string name="emergency_jpphb_call">Hubungi JPPHB</string>
+    <string name="emergency_no_dialer">Tiada aplikasi telefon ditemui untuk hubungi %1$s</string>
+    <string name="emergency_sop_title">SOP Bahaya Cuaca Kampus (Ketik untuk Kembangkan)</string>
+    <string name="emergency_sop_title_desc">S O Pee Bahaya Cuaca Kampus (Ketik untuk Kembangkan)</string>
+    <string name="emergency_sop_expand">Kembangkan</string>
+    <string name="emergency_sop_lightning_title">⚡ Ribut Petir &amp; Petir</string>
+    <string name="emergency_sop_lightning_body">• PERLINDUNGAN SEGERA: Masuk ke dalam bangunan kukuh fakulti, Perpustakaan Utama, atau Kolej Kediaman sebaik sahaja mendengar guruh.\n• KAWASAN TIDAK SELAMAT: Elakkan kawasan terbuka seperti Tasik Varsitii, Padang Varsiti, gelanggang sukan terbuka, dan hentian bas tanpa perlindungan petir.\n• BAHAYA PETIR: Jangan berlindung di bawah pokok tinggi atau memegang pagar/tiang besi semasa petir teruk.\n• KECEMASAN: Jika berlaku kecederaan petir, hubungi Ambulans PPUM (03-7949 2898) atau 999 dengan segera.</string>
+    <string name="emergency_sop_trees_title">🌳 Pokok Tumbang &amp; Tanah Runtuh</string>
+    <string name="emergency_sop_trees_body">• LALUAN BERISIKO TINGGI: Berhati-hati di laluan berpokok (Lingkungan Budi, cerun Rimba Ilmu) semasa angin kencang.\n• BAHAYA ELEKTRIK: Jauhi sekurang-kurangnya 10 meter dari pokok tumbang yang melibatkan talian elektrik, anggap semua kabel mempunyai arus elektrik dan berbahaya.\n• TANAH RUNTUH: Elakkan cerun curam dan kawasan aliran lumpur selepas hujan lebat berterusan.\n• LAPOR HALANGAN: Laporkan pokok tumbang atau jalan terhalang kepada Keselamatan UM (03-7967 7777) atau JPPHB (03-7967 3999).</string>
+    <string name="emergency_sop_flood_title">🌊 Banjir Kilat</string>
+    <string name="emergency_sop_flood_body">• ZON BERISIKO TINGGI: Elakkan laluan keluar kampus paras rendah dan laluan bawah berhampiran Pintu KL, Pintu Pantai, dan kawasan DTC semasa hujan lebat.\n• BAHAYA AIR BANJIR: Jangan berjalan atau memandu meredah air mengalir, 15 cm air mengalir boleh menjatuhkan anda dan 30 cm boleh mengapungkan kereta.\n• KESELAMATAN LONGKANG: Awas terhadap longkang terbuka atau penutup lubang yang tenggelam di dalam air.\n• KENDERAAN &amp; PENYELAMAT: Alihkan kenderaan ke kawasan tinggi. Hubungi Bomba Pantai (03-2282 4444) atau Keselamatan UM (03-7967 7777).</string>
 </resources>

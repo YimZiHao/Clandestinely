@@ -6,7 +6,7 @@
     android:layout_width="64dp"
     android:layout_height="match_parent"
     android:layout_margin="4dp"
-    app:cardBackgroundColor="@color/navy_deep"
+    app:cardBackgroundColor="@color/bg_main"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     app:strokeWidth="0dp">
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="@color/sand_yellow"
+            android:textColor="@color/text_main"
             tools:text="3 PM" />
 
         <TextView
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:textAppearance="?attr/textAppearanceLabelSmall"
-            android:textColor="@color/sand_yellow"
+            android:textColor="@color/accent"
             tools:text="12 Nov" />
 
         <!-- Pushes the temperature block to the middle. -->
@@ -48,7 +48,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:textAppearance="?attr/textAppearanceTitleLarge"
-            android:textColor="@color/sand_yellow"
+            android:textColor="@color/accent"
             tools:text="31°" />
 
         <TextView
@@ -58,7 +58,7 @@
             android:layout_marginTop="2dp"
             android:maxLines="1"
             android:textAppearance="?attr/textAppearanceLabelSmall"
-            android:textColor="@color/sand_yellow"
+            android:textColor="@color/accent"
             tools:text="Feels 36°" />
 
         <Space

@@ -3,6 +3,11 @@ package com.example.clandestinely.data.model;
 /** users/{uid}.health — the user's health sensitivities (FR6.2). */
 public class Health {
 
+    /** Firestore field names, for updating a single flag (UserRepository.updateHealthFlag). */
+    public static final String FIELD_ASTHMA = "asthma";
+    public static final String FIELD_HEAT_SENSITIVE = "heatSensitive";
+    public static final String FIELD_UV_SENSITIVE = "uvSensitive";
+
     private boolean asthma;
     private boolean heatSensitive;
     private boolean uvSensitive;

@@ -1,6 +1,7 @@
 package com.example.clandestinely.ui.signin;
 
 import android.content.Intent;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -9,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
 
+import com.example.clandestinely.ui.theme.TextSizeHelper;
 import com.example.clandestinely.MainActivity;
 import com.example.clandestinely.R;
 import com.example.clandestinely.auth.AuthRepository;
@@ -20,6 +22,13 @@ import com.google.android.gms.tasks.Task;
  * If the user is already signed in, it goes straight to MainActivity.
  */
 public class SignInActivity extends ComponentActivity {
+
+    /** M6: applies the text size setting (normal / large) to this screen. */
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(TextSizeHelper.wrap(newBase));
+    }
+
 
     private final AuthRepository authRepository = new AuthRepository();
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Semantic colours: DARK -->
+    <color name="bg_main">#102842</color>
+    <color name="bg_panel">#274568</color>
+    <color name="text_main">#D4DEE8</color>
+    <color name="accent">#EAE0A9</color>
+    <color name="button_bg">#EAE0A9</color>
+    <color name="button_text">#102842</color>
+</resources>

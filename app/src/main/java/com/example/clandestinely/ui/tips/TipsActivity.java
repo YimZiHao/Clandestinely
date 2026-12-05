@@ -1,6 +1,7 @@
 package com.example.clandestinely.ui.tips;
 
 import android.content.pm.ApplicationInfo;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,6 +15,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.clandestinely.ui.theme.TextSizeHelper;
 import com.example.clandestinely.R;
 import com.example.clandestinely.data.model.Schema;
 import com.example.clandestinely.data.repository.CurrentWeatherStates;
@@ -34,12 +36,21 @@ import java.util.List;
  */
 public class TipsActivity extends AppCompatActivity {
 
+    /** M6: applies the text size setting (normal / large) to this screen. */
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(TextSizeHelper.wrap(newBase));
+    }
+
+
     private TipsViewModel viewModel;
     private ChipGroup stateChips;
     private TextView note;
     private LinearLayout topList;
     private LinearLayout moreList;
     private TextView moreHeader;
+    private View aiSection;
+    private TextView aiText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +71,8 @@ public class TipsActivity extends AppCompatActivity {
         topList = findViewById(R.id.tips_top_list);
         moreList = findViewById(R.id.tips_more_list);
         moreHeader = findViewById(R.id.tips_more_header);
+        aiSection = findViewById(R.id.tips_ai_section);
+        aiText = findViewById(R.id.tips_ai_text);
 
         if (isDebugBuild()) {
             setUpPreview();
@@ -88,6 +101,14 @@ public class TipsActivity extends AppCompatActivity {
         }
 
         note.setText(s.liveWeather ? R.string.tips_note_live : R.string.tips_note_waiting);
+
+        // Week 7: smart tip (Gemini / tips_cache). Hidden when we fall back to rule tips.
+        if (s.aiTip != null) {
+            aiText.setText(s.aiTip.text);
+            aiSection.setVisibility(View.VISIBLE);
+        } else {
+            aiSection.setVisibility(View.GONE);
+        }
 
         fill(topList, s.topTips, s.language);
         fill(moreList, s.moreTips, s.language);
