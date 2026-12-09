@@ -215,6 +215,14 @@ public final class AiTipRepository {
         }, MoreExecutors.directExecutor());
     }
 
+    /**
+     * Week 9 evaluation only (debug builds): asks Gemini for one tip with the real prompt and model,
+     * skipping the memo, tips_cache and the guest rule. The caller parses and checks the reply.
+     */
+    public ListenableFuture<GenerateContentResponse> generateForEvaluation(@NonNull TipRequest r) {
+        Content prompt = new Content.Builder().addText(AiTipPrompt.userPrompt(r)).build();
+        return Futures.withTimeout(model().generateContent(prompt), 20, TimeUnit.SECONDS, timer);
+    }
     private void finish(String memoKey, @Nullable AiTip tip, long until) {
         memo.put(memoKey, new Memo(tip, until));
         List<Callback> callbacks;
