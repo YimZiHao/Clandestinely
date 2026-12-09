@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3b Ask CuacaUM (AI Chat tab). Malay: values-ms/strings_ask.xml -->
+<resources>
+    <string name="ask_title">Ask CuacaUM</string>
+    <string name="ask_subtitle">Ask about the weather or getting around campus. Answers use the live UM forecast, active hazard reports and your profile.</string>
+    <string name="ask_hint">Ask about the weather…</string>
+    <string name="ask_send">Send</string>
+    <string name="ask_examples_title">Try asking</string>
+    <string name="ask_example_1">Can I play futsal tonight?</string>
+    <string name="ask_example_2">Will it rain when I walk to class at 2pm?</string>
+    <string name="ask_example_3">Is the air OK for a run this evening?</string>
+    <string name="ask_example_4">Do I need an umbrella tomorrow morning?</string>
+    <string name="ask_disclaimer">Answers come from the forecast and can be wrong. Always follow official warnings. Your questions are not saved.</string>
+    <string name="ask_too_short">Type a question of 3 to 300 characters.</string>
+    <string name="ask_thinking">Checking the forecast…</string>
+
+    <string name="ask_off_topic">I can only help with the weather and getting around UM campus safely. Try asking about rain, heat, haze or your walk.</string>
+    <string name="ask_no_weather">The forecast hasn\'t loaded yet. Open the Home screen, wait for the weather, then ask again.</string>
+
+    <string name="ask_verdict_go">Looks fine</string>
+    <string name="ask_verdict_caution">OK with care</string>
+    <string name="ask_verdict_avoid">Better not</string>
+
+    <string name="ask_today">Today</string>
+    <string name="ask_tomorrow">Tomorrow</string>
+    <string name="ask_range_same_day">%1$s %2$s–%3$s</string>
+    <string name="ask_range_two_days">%1$s %2$s – %3$s %4$s</string>
+
+    <string name="ask_meta_ai">Smart answer (AI) · based on %s</string>
+    <string name="ask_meta_ai_general">Smart answer (AI)</string>
+    <string name="ask_meta_summary">Forecast summary, no AI (%s)</string>
+    <string name="ask_why_offline">AI not available right now</string>
+    <string name="ask_why_limit">daily AI question limit reached</string>
+    <string name="ask_why_check">AI answer didn\'t pass our safety check</string>
+    <string name="ask_why_waiting">AI is still answering, it will replace this</string>
+
+    <!-- Rule-based summary (FR3.6): "Today 18:00–20:00: rain chance up to 80%, feels like up to 33°C, air quality AQI 45." -->
+    <string name="ask_summary">%1$s: rain chance up to %2$d%%, feels like up to %3$s°C, %4$s.</string>
+    <string name="ask_aqi_known">air quality AQI %d</string>
+    <string name="ask_aqi_unknown">air quality unknown</string>
+    <string name="ask_advice_thunderstorm">Thunderstorm likely: stay inside a building, away from open fields and trees.</string>
+    <string name="ask_advice_haze_unhealthy">Unhealthy air: avoid outdoor exercise and wear a mask outside.</string>
+    <string name="ask_advice_rain">Rain likely: bring an umbrella and watch for slippery paths.</string>
+    <string name="ask_advice_heat">Very hot: drink water and walk in the shade.</string>
+    <string name="ask_advice_haze_sensitive">Hazy air: take it easy outside if you have asthma.</string>
+    <string name="ask_advice_uv">Strong sun: use shade, a hat or sunscreen.</string>
+    <string name="ask_advice_normal">No weather warnings for this time.</string>
+</resources>
