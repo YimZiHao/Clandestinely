@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 import com.example.clandestinely.data.model.Schema;
 import com.example.clandestinely.data.weather.WeatherClassifier;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -72,6 +73,8 @@ public final class TipGuardrail {
             "[,;:.!?]|\\b(but|just|then|so|tapi|tetapi|cuma|hanya|jadi)\\b");
     /** How many words may sit between a negation and the unsafe phrase ("never WAIT under a tree"). */
     private static final int MAX_WORDS_AFTER_NEGATION = 2;
+    /** Small linking words that don't count towards that gap ("elakkan daripada berteduh di bawah pokok"). */
+    private static final List<String> FILLER_WORDS = Arrays.asList("daripada", "dari", "di", "the", "a", "an");
     private static final Pattern DOSE = Pattern.compile(
             "\\b\\d+(\\.\\d+)?\\s?(mg|mcg|ml|g)\\b|\\bdos(e|es|age|is)\\b|diagnos|prescri|preskripsi",
             Pattern.CASE_INSENSITIVE);
@@ -142,21 +145,10 @@ public final class TipGuardrail {
         if (tip.length() < MIN_LENGTH) return Result.fail("too short");
         if (tip.length() > MAX_LENGTH) return Result.fail("too long");
         if (sentenceCount(tip) > MAX_SENTENCES) return Result.fail("too many sentences");
-        if (LINK.matcher(tip).find()) return Result.fail("link or email");
-        if (PHONE.matcher(tip.replace("999", "")).find()) return Result.fail("phone number");
-        if (DOSE.matcher(tip).find()) return Result.fail("medical dosing or diagnosis");
+        String problem = contentProblem(tip, states);
+        if (problem != null) return Result.fail(problem);
 
         String lower = tip.toLowerCase(Locale.ROOT);
-        for (String state : states) {
-            List<String> unsafe = UNSAFE.get(state);
-            if (unsafe == null) continue;
-            for (String phrase : unsafe) {
-                if (containsUnnegated(lower, phrase)) {
-                    return Result.fail("unsafe for " + state + ": " + phrase);
-                }
-            }
-        }
-
         String main = WeatherClassifier.mostSevere(states);
         List<String> topic = TOPIC.get(main);
         if (topic != null && !containsAny(lower, topic)) {
@@ -165,9 +157,30 @@ public final class TipGuardrail {
         return Result.pass(tip);
     }
 
+    /**
+     * The content checks shared with Ask CuacaUM (M3b): links, phone numbers, medical dosing,
+     * and unsafe advice for these weather states. Returns why the text fails, or null if it's fine.
+     * Pass text that has been through {@link #clean}.
+     */
+    @Nullable
+    public static String contentProblem(@NonNull String text, @NonNull List<String> states) {
+        if (LINK.matcher(text).find()) return "link or email";
+        if (PHONE.matcher(text.replace("999", "")).find()) return "phone number";
+        if (DOSE.matcher(text).find()) return "medical dosing or diagnosis";
+        String lower = text.toLowerCase(Locale.ROOT);
+        for (String state : states) {
+            List<String> unsafe = UNSAFE.get(state);
+            if (unsafe == null) continue;
+            for (String phrase : unsafe) {
+                if (containsUnnegated(lower, phrase)) return "unsafe for " + state + ": " + phrase;
+            }
+        }
+        return null;
+    }
+
     /** Trim, remove wrapping quotes and markdown, squash whitespace. */
     @NonNull
-    static String clean(@Nullable String text) {
+    public static String clean(@Nullable String text) {
         if (text == null) return "";
         String s = text.replace('\n', ' ').replace('\r', ' ').replace('\u2019', '\'')
                 .replace("**", "").replace("`", "").replace("#", "")
@@ -178,7 +191,7 @@ public final class TipGuardrail {
         return s;
     }
 
-    static int sentenceCount(String tip) {
+    public static int sentenceCount(String tip) {
         int count = 0;
         for (String part : SENTENCE_END.split(tip)) {
             if (!part.trim().isEmpty()) count++;
@@ -208,7 +221,11 @@ public final class TipGuardrail {
         String clause = before.substring(clauseStart).trim();
         if (clause.isEmpty()) return false;
 
-        String[] words = clause.split("\\s+");
+        List<String> kept = new ArrayList<>();
+        for (String word : clause.split("\\s+")) {
+            if (!FILLER_WORDS.contains(word)) kept.add(word);
+        }
+        String[] words = kept.toArray(new String[0]);
         for (String negation : NEGATIONS) {
             String[] neg = negation.split(" ");
             // The negation may end at most MAX_WORDS_AFTER_NEGATION words before the phrase.

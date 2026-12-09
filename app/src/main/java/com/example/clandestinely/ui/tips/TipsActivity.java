@@ -1,7 +1,10 @@
 package com.example.clandestinely.ui.tips;
 
-import android.content.pm.ApplicationInfo;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -76,6 +79,7 @@ public class TipsActivity extends AppCompatActivity {
 
         if (isDebugBuild()) {
             setUpPreview();
+            setUpEvaluation();
         } else {
             findViewById(R.id.tips_preview_section).setVisibility(View.GONE);
         }
@@ -153,6 +157,34 @@ public class TipsActivity extends AppCompatActivity {
         }
     }
 
+    /** Week 9: generates the 30 evaluation tips, then copies and shares them as CSV. */
+    private void setUpEvaluation() {
+        TextView status = findViewById(R.id.tips_eval_status);
+        View button = findViewById(R.id.tips_eval_button);
+        TipEvaluationRunner runner = new TipEvaluationRunner(new TipEvaluationRunner.Listener() {
+            @Override
+            public void onProgress(int done, int total) {
+                status.setText(getString(R.string.tips_eval_progress, done + 1, total));
+            }
+
+            @Override
+            public void onFinished(String csv, int passed, int total) {
+                button.setEnabled(true);
+                status.setText(getString(R.string.tips_eval_done, passed, total));
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("tip evaluation", csv));
+                Intent share = new Intent(Intent.ACTION_SEND)
+                        .setType("text/plain")
+                        .putExtra(Intent.EXTRA_SUBJECT, "CuacaUM AI tip evaluation")
+                        .putExtra(Intent.EXTRA_TEXT, csv);
+                startActivity(Intent.createChooser(share, getString(R.string.tips_eval_share)));
+            }
+        });
+        button.setOnClickListener(v -> {
+            button.setEnabled(false);
+            runner.start();
+        });
+    }
     private void applyPreview(ChipGroup previewChips) {
         List<String> states = new ArrayList<>();
         for (int i = 0; i < previewChips.getChildCount(); i++) {

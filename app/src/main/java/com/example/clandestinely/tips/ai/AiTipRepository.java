@@ -52,7 +52,7 @@ public final class AiTipRepository {
     private static final String TAG = "AiTipRepository";
 
     /** Gemini model. If Google retires it, change this one line (see docs/ai_tip_prompt_design.md). */
-    public static final String MODEL_NAME = "gemini-3.5-flash";
+    public static final String MODEL_NAME = "gemini-3.5-flash-lite";
     /** Saved in tips_cache.model (max 60 characters). */
     public static final String MODEL_LABEL = MODEL_NAME + " (Firebase AI Logic) " + AiTipPrompt.PROMPT_VERSION;
 
@@ -215,6 +215,14 @@ public final class AiTipRepository {
         }, MoreExecutors.directExecutor());
     }
 
+    /**
+     * Week 9 evaluation only (debug builds): asks Gemini for one tip with the real prompt and model,
+     * skipping the memo, tips_cache and the guest rule. The caller parses and checks the reply.
+     */
+    public ListenableFuture<GenerateContentResponse> generateForEvaluation(@NonNull TipRequest r) {
+        Content prompt = new Content.Builder().addText(AiTipPrompt.userPrompt(r)).build();
+        return Futures.withTimeout(model().generateContent(prompt), 20, TimeUnit.SECONDS, timer);
+    }
     private void finish(String memoKey, @Nullable AiTip tip, long until) {
         memo.put(memoKey, new Memo(tip, until));
         List<Callback> callbacks;
@@ -261,7 +269,7 @@ public final class AiTipRepository {
                     .setResponseSchema(com.google.firebase.ai.type.Schema.obj(fields))
                     .setMaxOutputTokens(1024)
                     .setThinkingConfig(new ThinkingConfig.Builder()
-                            .setThinkingLevel(ThinkingLevel.LOW)
+                            .setThinkingLevel(ThinkingLevel.MINIMAL)
                             .build())
                     .build();
 

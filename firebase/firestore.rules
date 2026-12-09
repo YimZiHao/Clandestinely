@@ -154,5 +154,14 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.expiresAt <= request.time + duration.value(65, 'm');
     }
+
+    // ---------- ai_context/{docId} ----------
+    // Ask CuacaUM (M3b): the daily campus notes the AI reads (ai_context/campus_notes).
+    // The team updates them with `npm run notes` or in the Firebase console; both skip these
+    // rules. The app only reads them, so no user can change what the AI is told.
+    match /ai_context/{docId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
   }
 }

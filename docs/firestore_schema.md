@@ -36,6 +36,7 @@ users/{uid}
 hazard_reports/{reportId}
     └── confirmations/{uid}
 tips_cache/{cacheKey}
+ai_context/campus_notes
 ```
 
 Firebase Storage:
@@ -238,7 +239,20 @@ Sensitivity names in keys: `asthma`, `heat`, `uv`, `mobility`.
 4. If Gemini fails or the phone is offline, build a tip from the bundled rule library instead: one rule tip per active state, plus any matching sensitivity tips (FR3.3, NFR2).
 
 ---
+## 5b. `ai_context/campus_notes` (Ask CuacaUM, M3b)
 
+One document holding today's short campus notes for the AI: events, closures, works, flood spots. Ask CuacaUM reads it with every question, at most once an hour, so the AI knows about things that aren't in the weather data.
+
+| Field | Type | Notes |
+|---|---|---|
+| `text` | string | Up to 1,500 characters. No links, phone numbers or personal names (`notes.js` checks this). |
+| `updatedAt` | timestamp | Server time of the last update. The app ignores notes older than 36 hours. |
+
+- **Written by:** the team, once a day, with `npm run notes -- campus_notes.txt` in `/firebase` (or by editing the document in the Firebase console).
+- **Read by:** any signed-in user, including guests. **The app can't write it** (`allow write: if false`), so no user can change what the AI is told.
+- Questions and answers are **not** stored anywhere.
+
+---
 ## 6. Which requirement uses which data
 
 | Requirement | Collection / field |
@@ -248,6 +262,7 @@ Sensitivity names in keys: `asthma`, `heat`, `uv`, `mobility`.
 | FR3.1 Generate tip | `tips_cache` |
 | FR3.2 Personalised tip | `users.health` → `tips_cache.sensitivities` |
 | FR3.3 Fallback | Bundled rule library (not Firestore) |
+| FR3.4–3.6 Ask CuacaUM | Weather on device, `hazard_reports` (active), `ai_context/campus_notes`; profile on the phone |
 | FR4.3 Avoid hazards | `hazard_reports.nearestEdgeId` |
 | FR5.1 Report hazard | `hazard_reports` + Storage `hazard_photos/` |
 | FR5.2 View hazards on map | `hazard_reports` where `expiresAt > now` |
