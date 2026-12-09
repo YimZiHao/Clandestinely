@@ -22,6 +22,7 @@ import com.example.clandestinely.tips.RuleTipLoader;
 import com.example.clandestinely.tips.ai.AiTipPrompt;
 import com.example.clandestinely.tips.ai.AiTipRepository;
 import com.example.clandestinely.tips.ai.TipRequest;
+import com.example.clandestinely.ui.settings.HealthPrefs;
 import com.example.clandestinely.ui.theme.LanguageHelper;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -30,15 +31,17 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Picks the tips shown on the Tips screen and the Home tip card (M3, FR3.1–3.3).
  *
  * Inputs, all filled in automatically:
  * - weather states and numbers: from CurrentWeatherStates (M1 updates it)
- * - sensitivities: from the user's profile (users/{uid}); language: the app language setting
+ * - sensitivities: the health ticks on the phone + users/{uid}.health; language: the app language setting
  * - time: from the phone's clock (Malaysia time)
  *
  * Rule-based tips are shown straight away. The smart tip (tips_cache → Gemini) is added when it
@@ -76,6 +79,8 @@ public class TipsViewModel extends AndroidViewModel {
 
     private List<String> currentStates = Collections.singletonList(Schema.STATE_NORMAL);
     private List<String> sensitivities = Collections.emptyList();
+    /** Sensitivities saved in users/{uid}.health. */
+    private List<String> profileSensitivities = Collections.emptyList();
     private String language = "en";
     private boolean guest = true;
     /** Don't ask Gemini until the profile is read, or the first call would ignore sensitivities. */
@@ -105,6 +110,7 @@ public class TipsViewModel extends AndroidViewModel {
     /** Picks the tips again. Call it when a screen is shown, since the time of day may have changed. */
     public void refresh() {
         language = LanguageHelper.get();   // tips follow the app language (Profile > Language)
+        sensitivities = currentSensitivities();   // FR3.2: re-read, the user may have changed them
         long now = System.currentTimeMillis();
         String slot = TipCacheKey.timeSlotAt(now);
         long hour = now / HazardExpiry.HOUR_MS;
@@ -139,7 +145,17 @@ public class TipsViewModel extends AndroidViewModel {
                 guest, preview);
     }
 
-    /** Reads sensitivities from the profile. Guests or offline: tips for everyone. */
+    /**
+     * FR3.2: the health ticks on the phone (HealthPrefs, also set for guests and offline) plus any
+     * saved in users/{uid}.health (e.g. after reinstalling the app).
+     */
+    private List<String> currentSensitivities() {
+        Set<String> all = new LinkedHashSet<>(TipCacheKey.sensitivitiesOf(HealthPrefs.load(getApplication())));
+        all.addAll(profileSensitivities);
+        return new ArrayList<>(all);
+    }
+
+    /** Reads sensitivities saved in the Firestore profile. Guests or offline: the phone's ticks only. */
     private void loadProfile() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
@@ -152,7 +168,7 @@ public class TipsViewModel extends AndroidViewModel {
             if (task.isSuccessful() && task.getResult() != null) {
                 UserProfile profile = task.getResult();
                 Health health = profile.getHealth();
-                if (health != null) sensitivities = TipCacheKey.sensitivitiesOf(health);
+                if (health != null) profileSensitivities = TipCacheKey.sensitivitiesOf(health);
             }
             profileLoaded = true;
             refresh();

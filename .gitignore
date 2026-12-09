@@ -14,3 +14,10 @@
 .cxx
 local.properties
 .idea/appInsightsSettings.xml
+
+# Firebase admin key (firebase/seed.js, firebase/notes.js). Never commit it.
+firebase/service-account.json
+service-account.json
+# Node packages from `npm install` in /firebase, and today's campus notes (not code)
+node_modules/
+firebase/campus_notes.txt
