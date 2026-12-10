@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Clandestinely</string>
     <string name="sign_in_welcome">Selamat datang ke\nCuacaUM!</string>
-
 
     <!-- Login Screen -->
     <string name="sign_in_google">Log masuk dengan Google</string>
@@ -11,17 +9,17 @@
     <string name="onb_next">Seterusnya</string>
     <string name="onb_get_started">Mulakan</string>
     <string name="onb_slide1_title">Kenali cuaca UM</string>
-    <string name="sign_in_subtitle">Amaran cuaca, petua keselamatan dan laluan berlindung di sekitar UM</string>
+    <string name="sign_in_subtitle">Amaran cuaca, panduan keselamatan dan laluan berlindung di sekitar UM</string>
     <string name="onb_slide1_body">Lihat keadaan semasa di kampus dan dapatkan amaran awal untuk hujan, haba dan jerebu.</string>
-    <string name="onb_slide2_title">Petua yang sesuai untuk anda</string>
+    <string name="onb_slide2_title">Panduan yang sesuai untuk anda</string>
     <string name="onb_slide2_body">Nasihat praktikal mengikut cuaca, kesihatan anda dan waktu dalam sehari.</string>
     <string name="onb_slide3_title">Berjalan lebih selamat di kampus</string>
     <string name="onb_slide3_body">Cari laluan teduh atau berbumbung, dan jauhi bahaya yang dilaporkan.</string>
     <string name="onb_perm_title">Beberapa perkara</string>
     <string name="onb_perm_subtitle">Anda boleh menukar ini pada bila-bila masa dalam tetapan telefon anda.</string>
     <string name="onb_perm_location_title">Lokasi</string>
-    <string name="onb_perm_location_body">Cari laluan dari tempat anda berada dan tandakan laporan bahaya.</string>
-    <string name="onb_perm_notif_title">Pemberitahuan</string>
+    <string name="onb_perm_location_body">Cari laluan dari tempat anda dan tandakan laporan bahaya.</string>
+    <string name="onb_perm_notif_title">Notifikasi</string>
     <string name="onb_perm_notif_body">Dapatkan amaran hujan, haba dan jerebu sebelum ia melanda.</string>
     <string name="onb_allow">Benarkan</string>
     <string name="onb_allowed">Dibenarkan ✓</string>
@@ -35,7 +33,7 @@
     <string name="home_humidity">Kelembapan %1$d%%</string>
     <string name="home_rain_chance">Kebarangkalian hujan %1$d%%</string>
     <string name="home_aqi">AQI %1$d</string>
-    <string name="home_aqi_unavailable">AQI tidak boleh diakses</string>
+    <string name="home_aqi_unavailable">AQI tidak dapat diakses</string>
     <string name="home_last_updated">Dikemas kini %1$s</string>
     <string name="summary_normal">☀️ Tiada amaran cuaca pada masa sekarang</string>
     <string name="summary_rain">🌧️ Kemungkinan besar hujan pada jam ini</string>
@@ -44,44 +42,37 @@
     <string name="summary_haze_sensitive">😷 Jerebu: tidak sihat untuk kumpulan yang sensitif</string>
     <string name="summary_haze_unhealthy">🌫️ Jerebu: udara tidak sihat</string>
     <string name="tips_right_now">Sekarang</string>
-    <string name="tips_top">Petua utama untuk anda</string>
-    <string name="tips_more">Lebih banyak petua untuk cuaca ini</string>
-    <string name="tips_none">Tiada petua buat masa ini.</string>
-    <string name="tips_note_live">Petua keselamatan terbina dalam berfungsi tanpa internet. Petua pintar dipaparkan apabila anda dalam talian.</string>
-    <string name="tips_note_waiting">Cuaca langsung belum disambungkan, jadi ini ialah petua umum.</string>
+    <string name="tips_top">Panduan utama untuk anda</string>
+    <string name="tips_more">Lebih banyak panduan untuk cuaca ini</string>
+    <string name="tips_none">Tiada panduan buat masa ini.</string>
+    <string name="tips_note_live">Panduan keselamatan terbina dalam berfungsi tanpa internet. Panduan pintar dipaparkan apabila anda dalam talian.</string>
+    <string name="tips_note_waiting">Cuaca langsung belum disambungkan, jadi ini adalah panduan umum.</string>
     <string name="tips_meta_for_you">Untuk anda · %1$s</string>
-    <string name="tips_source_ai">Petua pintar (AI)</string>
-    <string name="tips_source_rule">Petua terbina dalam</string>
-    <string name="tips_ai_title">Petua pintar</string>
+    <string name="tips_source_ai">Panduan pintar (AI)</string>
+    <string name="tips_source_rule">Panduan terbina dalam</string>
+    <string name="tips_ai_title">Panduan pintar</string>
     <string name="tips_ai_disclaimer">Ditulis oleh AI berdasarkan ramalan cuaca. Sentiasa perhatikan langit dan ikut amaran rasmi.</string>
     <string name="tips_preview_title">Pratonton cuaca (ujian sahaja)</string>
-    <string name="tips_preview_hint">Tandakan cuaca untuk melihat petua yang dipaparkan. Hanya kelihatan dalam binaan nyahpepijat.</string>
-    <string name="tips_title">Petua keselamatan</string>
+    <string name="tips_preview_hint">Tandakan cuaca untuk melihat panduan yang dipaparkan. Hanya kelihatan dalam binaan debug.</string>
+    <string name="tips_title">Panduan keselamatan</string>
     <string name="tips_back">Kembali</string>
-    <string name="tips_card_title">Petua untuk anda</string>
-    <string name="tips_see_all">Lihat semua petua ›</string>
+    <string name="tips_card_title">Panduan untuk anda</string>
+    <string name="tips_see_all">Lihat semua panduan ›</string>
     <string name="nav_forecast">Ramalan</string>
     <string name="nav_route">Laluan</string>
-    <string name="nav_ai_chat">sembang AI</string>
+    <string name="nav_ai_chat">Sembang Dengan AI</string>
     <string name="nav_report">Lapor</string>
     <string name="nav_profile">Profil</string>
 
     <!-- M1 Forecast -->
     <string name="forecast_location">Kuala Lumpur</string>
-    <string name="forecast_hourly">Ramalan Mengikut Jam</string>
+    <string name="forecast_hourly">Ramalan Setiap Jam</string>
     <string name="forecast_daily">Ramalan Harian</string>
     <string name="forecast_hour">%1$s</string>
     <string name="forecast_temperature">%1$.0f°</string>
     <string name="forecast_feels_like">Rasa seperti %1$.0f°</string>
 
     <!-- M1 Forecast cards -->
-    <string name="emoji_normal">☀️</string>
-    <string name="emoji_rain">🌧️</string>
-    <string name="emoji_thunderstorm">⛈️</string>
-    <string name="emoji_heat">🥵</string>
-    <string name="emoji_haze_sensitive">😷</string>
-    <string name="emoji_haze_unhealthy">🌫️</string>
-    <string name="emoji_air_good">😊</string>
     <string name="aqicard_haze_sensitive">tidak sihat untuk kumpulan yang sensitif</string>
     <string name="aqicard_haze_unhealthy">udara tidak sihat</string>
     <string name="aqicard_haze_healthy">udara sihat</string>
@@ -105,6 +96,17 @@
     <string name="route_not_verified">belum disahkan</string>
 
     <!-- M5 Report screen -->
+    <string name="route_from">Dari</string>
+    <string name="route_to">Ke</string>
+    <string name="route_pick_hint">Pilih tempat mana anda mula dan pergi</string>
+    <string name="route_mode_fastest">Paling cepat</string>
+    <string name="route_mode_shadiest">Paling teduh</string>
+    <string name="route_mode_driest">Paling kering</string>
+    <string name="route_result">%1$s: %2$s m · kira-kira %3$d minit berjalan kaki</string>
+    <string name="route_result_roofed">%1$s · %2$s m roofed</string>
+    <string name="route_result_shade">%1$s · %2$d%% teduh</string>
+    <string name="route_same_place">Anda sudah sampai. Pilih destinasi lain.</string>
+    <string name="route_not_found">Tiada laluan berjalan kaki ditemui antara tempat-tempat ini</string>
     <string name="report_title">Laporkan bahaya</string>
     <string name="report_category_label">Kategori</string>
 
@@ -115,14 +117,14 @@
         <item>Lain-lain</item>
     </string-array>
 
-    <string name="report_add_photo">Tambah foto</string>
+    <string name="report_add_photo">Tambah gambar</string>
     <string name="report_get_location">Guna lokasi semasa saya</string>
-    <string name="report_location_fetching">Mendapatkan lokasi anda...</string>
+    <string name="report_location_fetching">Mendapatkan lokasi anda…</string>
     <string name="report_location_result">Lokasi: %1$.5f, %2$.5f</string>
     <string name="report_location_denied">Kebenaran lokasi ditolak</string>
     <string name="report_location_none">Lokasi belum ditetapkan</string>
     <string name="report_submit">Hantar laporan</string>
-    <string name="report_submitting">Menghantar...</string>
+    <string name="report_submitting">Menghantar…</string>
     <string name="report_submit_success">Laporan dihantar. Terima kasih!</string>
     <string name="report_submit_failed">Tidak dapat menghantar laporan: %1$s</string>
     <string name="report_location_failed">Tidak dapat mendapatkan lokasi. Pastikan Lokasi dihidupkan.</string>
@@ -135,8 +137,6 @@
     <string name="profile_title">Profil</string>
     <string name="profile_saved_locations">Lokasi Tersimpan</string>
     <string name="profile_language">Bahasa</string>
-    <string name="language_english">English</string>
-    <string name="language_malay">Bahasa Melayu</string>
     <string name="profile_accessibility">Tetapan Kebolehcapaian</string>
     <string name="profile_health">Sensitiviti Kesihatan</string>
     <string name="sensitivity_asthma">Asma</string>
@@ -155,10 +155,11 @@
     <string name="profile_sign_out">Log keluar</string>
     <string name="language_title_back">‹  Bahasa</string>
     <string name="language_change_confirm">Adakah anda pasti mahu menukar bahasa aplikasi daripada %1$s kepada %2$s?</string>
+    
     <string name="dialog_no">Tidak</string>
     <string name="dialog_yes">Ya</string>
     <string name="saved_title">‹ Lokasi Disimpan</string>
-    <string name="saved_empty">Belum ada lokasi disimpan. Ketik + untuk menambah.</string>
+    <string name="saved_empty">Belum ada lokasi disimpan. Tekan + untuk menambah lokasi.</string>
     <string name="saved_delete_title">Padam lokasi</string>
     <string name="saved_delete_message">Adakah anda pasti mahu memadam %1$s?</string>
     <string name="saved_delete_confirm">Padam</string>
@@ -170,28 +171,45 @@
     <string name="health_row_uv">Sensitif kepada UV / matahari</string>
 
     <!-- M7 Emergency SOPs -->
+    <string name="settings_guest_note">Log masuk dengan Google untuk mengubah amaran anda. Tetamu akan menerima semua amaran dengan tetapan umum.</string>
+    <string name="settings_alert_rain">Hujan dan ribut petir</string>
+    <string name="settings_alert_heat">Cuaca panas</string>
+    <string name="settings_alert_haze">Jerebu</string>
+    <string name="settings_lead_time">Beritahu saya jika hujan</string>
+    <string name="settings_lead_minutes">%1$d minit sebelum</string>
+    <string name="settings_quiet_header">Wamtu senyap</string>
+    <string name="settings_quiet_hint">Tiada amaran antara waktu-waktu ini.</string>
+    <string name="settings_quiet_start">Mula</string>
+    <string name="settings_quiet_end">Tamat</string>
+    <string name="settings_quiet_off">Matikan</string>
+    <string name="settings_quiet_clear">Matikan waktu senyap</string>
+    <string name="settings_signing_out">Log keluar…</string>
+    <string name="settings_sign_out_title">Log keluar?</string>
+    <string name="settings_sign_out_message">Anda tidak akan menerima makluman cuaca di fon in sehingga anda log masuk semula.</string>
+    <string name="settings_sign_out_guest_message">Anda menggunakan akaun tetamu. Jika kamu log keluar, anda tidak</string>
+    <string name="settings_save_failed">"Tidak dapat menyimpan tetapan anda. Cuba sekali lagi. "</string>
     <string name="emergency_call_security">KESELAMATAN UM</string>
     <string name="emergency_call_security_desc">KESELAMATAN U M</string>
     <string name="emergency_call_999">HUBUNGI 999</string>
-    <string name="emergency_directory_title">"Direktori Kecemasan UM &amp; Pantai "</string>
-    <string name="emergency_directory_title_desc">"Direktori Kecemasan U M &amp; Pantai "</string>
+    <string name="emergency_directory_title">Direktori Kecemasan UM &amp; Pantai</string>
+    <string name="emergency_directory_title_desc">Direktori Kecemasan U M &amp; Pantai</string>
     <string name="emergency_ambulance_name">Talian Kecemasan Ambulans PPUM / UMMC</string>
     <string name="emergency_ambulance_detail">03-7949 2898 • Cedera parah &amp; panahan kilat</string>
-    <string name="emergency_ambulance_call">HUBUNGI AMBULANS</string>
+    <string name="emergency_ambulance_call">Hubungi Ambulans</string>
     <string name="emergency_clinic_name">Klinik Kesihatan Pelajar UM (Klinik Pelajar)</string>
     <string name="emergency_clinic_name_desc">Klinik Kesihatan Pelajar U M (Klinik Pelajar)</string>
-    <string name="emergency_clinic_detail">"03-7967 3212 • Rawatan perubatan kampus "</string>
+    <string name="emergency_clinic_detail">03-7967 3212 • Rawatan perubatan kampus</string>
     <string name="emergency_clinic_call">Hubungi Klinik</string>
     <string name="emergency_bomba_name">Bomba (Kebakaran &amp; Penyelamat)</string>
     <string name="emergency_bomba_detail">03-2282 4444 • Banjir kilat &amp; kenderaan terperangkap</string>
     <string name="emergency_bomba_call">Hubungi Bomba</string>
     <string name="emergency_jpphb_name">JPPHB (Bahagian Estet &amp; Kemudahan UM)</string>
     <string name="emergency_jpphb_name_desc">JPPHB (Bahagian Estet &amp; Kemudahan U M)</string>
-    <string name="emergency_jpphb_detail">03-7967 3999 • Pokok tumbang &amp; kerosakan fasiliti (8am–5pm)</string>
+    <string name="emergency_jpphb_detail">03-7967 3999 • Pokok tumbang &amp; kerosakan fasiliti (8 pagi–5 petang)</string>
     <string name="emergency_jpphb_call">Hubungi JPPHB</string>
     <string name="emergency_no_dialer">Tiada aplikasi telefon ditemui untuk hubungi %1$s</string>
     <string name="emergency_sop_title">SOP Bahaya Cuaca Kampus (Ketik untuk Kembangkan)</string>
-    <string name="emergency_sop_title_desc">S O Pee Bahaya Cuaca Kampus (Ketik untuk Kembangkan)</string>
+    <string name="emergency_sop_title_desc">SOP Bahaya Cuaca Kampus (Ketik untuk Kembangkan)</string>
     <string name="emergency_sop_expand">Kembangkan</string>
     <string name="emergency_sop_lightning_title">⚡ Ribut Petir &amp; Kilat</string>
     <string name="emergency_sop_lightning_body">• PERLINDUNGAN SEGERA: Masuk ke dalam bangunan kukuh fakulti, Perpustakaan Utama, atau Kolej Kediaman sebaik sahaja mendengar guruh.\n• KAWASAN TIDAK SELAMAT: Elakkan kawasan terbuka seperti Tasik Varsiti, Padang Varsiti, gelanggang sukan terbuka, dan hentian bas tanpa perlindungan petir.\n• BAHAYA PETIR: Jangan berlindung di bawah pokok tinggi atau memegang pagar/tiang besi semasa petir teruk.\n• KECEMASAN: Jika berlaku kecederaan petir, hubungi Ambulans PPUM (03-7949 2898) atau 999 dengan segera.</string>

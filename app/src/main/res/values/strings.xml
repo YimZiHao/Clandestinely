@@ -1,7 +1,6 @@
 <resources>
-    <string name="app_name">Clandestinely</string>
+    <string name="app_name" translatable="false">Clandestinely</string>
     <string name="sign_in_welcome">Welcome to\nCuacaUM!</string>
-
 
     <!-- M1 Home -->
     <string name="home_location">Universiti Malaya</string>
@@ -35,13 +34,13 @@
 
   
     <!-- M1 Forecast cards -->
-    <string name="emoji_normal">☀️</string>
-    <string name="emoji_rain">🌧️</string>
-    <string name="emoji_thunderstorm">⛈️</string>
-    <string name="emoji_heat">🥵</string>
-    <string name="emoji_haze_sensitive">😷</string>
-    <string name="emoji_haze_unhealthy">🌫️</string>
-    <string name="emoji_air_good">😊</string>
+    <string name="emoji_normal" translatable="false">☀️</string>
+    <string name="emoji_rain" translatable="false">🌧️</string>
+    <string name="emoji_thunderstorm" translatable="false">⛈️</string>
+    <string name="emoji_heat" translatable="false">🥵</string>
+    <string name="emoji_haze_sensitive" translatable="false">😷</string>
+    <string name="emoji_haze_unhealthy" translatable="false">🌫️</string>
+    <string name="emoji_air_good" translatable="false">😊</string>
     <string name="aqicard_haze_sensitive">unhealthy for sensitive groups</string>
     <string name="aqicard_haze_unhealthy">unhealthy air</string>
     <string name="aqicard_haze_healthy">healthy air</string>
@@ -80,7 +79,7 @@
     <string name="report_location_none">Location not set yet</string>
     <string name="report_submit">Submit report</string>
     <string name="report_need_login">Please sign in to report a hazard</string>
-    <string name="report_need_location">Tap "Use my current location" first</string>
+    <string name="report_need_location">Tap \"Use my current location\" first</string>
     <string name="report_submitting">Submitting…</string>
     <string name="report_submit_success">Report submitted. Thank you!</string>
     <string name="report_submit_failed">Could not submit report: %1$s</string>
@@ -111,9 +110,10 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
     <string name="language_title_back">‹  Language</string>
-    <string name="language_english">English</string>
-    <string name="language_malay">Bahasa Melayu</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_malay" translatable="false">Bahasa Melayu</string>
     <string name="language_change_confirm">Are you sure you want to change the app\'s language from %1$s to %2$s?</string>
+
     <string name="dialog_no">No</string>
     <string name="dialog_yes">Yes</string>
     <string name="saved_title">‹ Saved Locations</string>
@@ -169,7 +169,7 @@
     <string name="emergency_jpphb_call">Call JPPHB</string>
     <string name="emergency_no_dialer">No phone app found to dial %1$s</string>
     <string name="emergency_sop_title">Campus Weather Hazard SOPs (Tap to Expand)</string>
-    <string name="emergency_sop_title_desc">Campus Weather Hazard S O Pees (Tap to Expand)</string>
+    <string name="emergency_sop_title_desc">Campus Weather Hazard SOP (Tap to Expand)</string>
     <string name="emergency_sop_expand">Expand</string>
     <string name="emergency_sop_lightning_title">⚡ Thunderstorms &amp; Lightning</string>
     <string name="emergency_sop_lightning_body">• SHELTER IMMEDIATELY: Move into fully enclosed concrete faculty buildings, Central Library, or Kolej Kediaman at the first sound of thunder.\n• UNSAFE ZONES: Avoid open areas like Varsity Lake, Varsity Field, outdoor sports courts, and bus shelters without lightning protection.\n• HAZARDS: Never shelter under tall isolated trees or hold metal poles/railings during severe lightning.\n• IN CASE OF EMERGENCY: For lightning injuries, call PPUM Ambulance (03-7949 2898) or 999 immediately.</string>
