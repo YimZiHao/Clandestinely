@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.example.clandestinely.ui.theme.TextSizeHelper;
+import com.example.clandestinely.ui.ask.AskFragment;
 import com.example.clandestinely.ui.report.ReportHazardFragment;
 import com.example.clandestinely.alerts.AlertCheckWorker;
 import com.example.clandestinely.data.repository.UserRepository;
@@ -85,6 +86,8 @@ public class MainActivity extends AppCompatActivity {
                 fragment = new ForecastFragment();
             } else if (id == R.id.nav_route) {
                 fragment = new RouteFragment();   // M4 Route screen
+            } else if (id == R.id.nav_ai_chat) {
+                fragment = new AskFragment();       // M3b Ask CuacaUM
             } else if (id == R.id.nav_report) {
                 fragment = ReportHazardFragment.newInstance();
             } else {

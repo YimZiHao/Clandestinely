@@ -9,7 +9,8 @@
     "seed": "node seed.js",
     "seed:clean": "node seed.js --clean",
     "deploy": "firebase deploy --only firestore",
-    "deploy:storage": "firebase deploy --only storage"
+    "deploy:storage": "firebase deploy --only storage",
+    "notes": "node notes.js"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",

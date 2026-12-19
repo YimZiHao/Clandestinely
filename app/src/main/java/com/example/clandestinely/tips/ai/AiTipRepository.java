@@ -52,7 +52,7 @@ public final class AiTipRepository {
     private static final String TAG = "AiTipRepository";
 
     /** Gemini model. If Google retires it, change this one line (see docs/ai_tip_prompt_design.md). */
-    public static final String MODEL_NAME = "gemini-3.5-flash";
+    public static final String MODEL_NAME = "gemini-3.5-flash-lite";
     /** Saved in tips_cache.model (max 60 characters). */
     public static final String MODEL_LABEL = MODEL_NAME + " (Firebase AI Logic) " + AiTipPrompt.PROMPT_VERSION;
 
@@ -261,7 +261,7 @@ public final class AiTipRepository {
                     .setResponseSchema(com.google.firebase.ai.type.Schema.obj(fields))
                     .setMaxOutputTokens(1024)
                     .setThinkingConfig(new ThinkingConfig.Builder()
-                            .setThinkingLevel(ThinkingLevel.LOW)
+                            .setThinkingLevel(ThinkingLevel.MINIMAL)
                             .build())
                     .build();
 
