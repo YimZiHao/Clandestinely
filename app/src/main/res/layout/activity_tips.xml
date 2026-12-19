@@ -157,6 +157,22 @@
                     android:id="@+id/tips_preview_chips"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
+
+                <!-- Week 9: generate the 30 evaluation tips (docs/ai_tip_evaluation.md). -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/tips_eval_button"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/tips_eval_button" />
+
+                <TextView
+                    android:id="@+id/tips_eval_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
 
         </LinearLayout>

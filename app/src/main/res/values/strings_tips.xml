@@ -17,6 +17,11 @@
     <string name="tips_ai_title">Smart tip</string>
     <string name="tips_ai_disclaimer">Written by AI from the forecast. Always check the sky and follow official warnings.</string>
     <string name="tips_preview_title">Preview weather (testing only)</string>
+    <!-- Week 9 evaluation (debug builds only, so not translated) -->
+    <string name="tips_eval_button" translatable="false">Run AI tip evaluation (30 tips)</string>
+    <string name="tips_eval_progress" translatable="false">Generating tip %1$d of %2$d… keep this screen open.</string>
+    <string name="tips_eval_done" translatable="false">Done: %1$d of %2$d passed the guardrail. Results copied; share them to yourself.</string>
+    <string name="tips_eval_share" translatable="false">Share evaluation results</string>
     <string name="tips_preview_hint">Tick weather to see which tips show. Only visible in debug builds.</string>
 
     <!-- Weather states -->

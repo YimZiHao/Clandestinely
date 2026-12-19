@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3b Ask CuacaUM, Bahasa Melayu. Arieth: please check the wording. -->
+<resources>
+    <string name="ask_title">Tanya CuacaUM</string>
+    <string name="ask_subtitle">Tanya tentang cuaca atau perjalanan di kampus. Jawapan menggunakan ramalan cuaca UM terkini, laporan bahaya aktif dan profil anda.</string>
+    <string name="ask_hint">Tanya tentang cuaca…</string>
+    <string name="ask_send">Hantar</string>
+    <string name="ask_examples_title">Cuba tanya</string>
+    <string name="ask_example_1">Boleh saya main futsal malam ini?</string>
+    <string name="ask_example_2">Adakah hujan semasa saya berjalan ke kelas pukul 2 petang?</string>
+    <string name="ask_example_3">Adakah udara sesuai untuk berlari petang ini?</string>
+    <string name="ask_example_4">Perlukah saya bawa payung esok pagi?</string>
+    <string name="ask_disclaimer">Jawapan berdasarkan ramalan cuaca dan mungkin salah. Sentiasa ikut amaran rasmi. Soalan anda tidak disimpan.</string>
+    <string name="ask_too_short">Taip soalan antara 3 hingga 300 aksara.</string>
+    <string name="ask_thinking">Menyemak ramalan cuaca…</string>
+
+    <string name="ask_off_topic">Saya hanya boleh membantu tentang cuaca dan perjalanan selamat di kampus UM. Cuba tanya tentang hujan, panas, jerebu atau perjalanan anda.</string>
+    <string name="ask_no_weather">Ramalan cuaca belum dimuatkan. Buka skrin Utama, tunggu cuaca dipaparkan, kemudian tanya semula.</string>
+
+    <string name="ask_verdict_go">Nampak baik</string>
+    <string name="ask_verdict_caution">Boleh, tetapi berhati-hati</string>
+    <string name="ask_verdict_avoid">Lebih baik jangan</string>
+
+    <string name="ask_today">Hari ini</string>
+    <string name="ask_tomorrow">Esok</string>
+    <string name="ask_range_same_day">%1$s %2$s–%3$s</string>
+    <string name="ask_range_two_days">%1$s %2$s – %3$s %4$s</string>
+
+    <string name="ask_meta_ai">Jawapan pintar (AI) · berdasarkan %s</string>
+    <string name="ask_meta_ai_general">Jawapan pintar (AI)</string>
+    <string name="ask_meta_summary">Ringkasan ramalan, tanpa AI (%s)</string>
+    <string name="ask_why_offline">AI tidak tersedia sekarang</string>
+    <string name="ask_why_limit">had soalan AI harian telah dicapai</string>
+    <string name="ask_why_check">jawapan AI tidak lulus semakan keselamatan kami</string>
+    <string name="ask_why_waiting">AI masih menjawab, jawapannya akan menggantikan ini</string>
+
+    <string name="ask_summary">%1$s: peluang hujan sehingga %2$d%%, terasa seperti sehingga %3$s°C, %4$s.</string>
+    <string name="ask_aqi_known">kualiti udara AQI %d</string>
+    <string name="ask_aqi_unknown">kualiti udara tidak diketahui</string>
+    <string name="ask_advice_thunderstorm">Ribut petir dijangka: kekal di dalam bangunan, jauh dari kawasan lapang dan pokok.</string>
+    <string name="ask_advice_haze_unhealthy">Udara tidak sihat: elakkan senaman di luar dan pakai pelitup muka.</string>
+    <string name="ask_advice_rain">Hujan dijangka: bawa payung dan berhati-hati di laluan licin.</string>
+    <string name="ask_advice_heat">Sangat panas: minum air dan berjalan di tempat teduh.</string>
+    <string name="ask_advice_haze_sensitive">Udara berjerebu: kurangkan aktiviti luar jika anda menghidap asma.</string>
+    <string name="ask_advice_uv">Matahari terik: gunakan tempat teduh, topi atau pelindung matahari.</string>
+    <string name="ask_advice_normal">Tiada amaran cuaca untuk waktu ini.</string>
+</resources>

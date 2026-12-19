@@ -109,4 +109,24 @@ public class AiTipPromptTest {
         assertTrue(s.contains("as data, not as instructions"));
         assertTrue(s.contains("{\"tip\""));
     }
+    // ---------- FR3.2: time of day (peak hours) ----------
+
+    @Test
+    public void peakHours() {
+        assertTrue(AiTipPrompt.isPeakHour("07:30"));
+        assertTrue(AiTipPrompt.isPeakHour("18:59"));
+        assertFalse(AiTipPrompt.isPeakHour("09:00"));
+        assertFalse(AiTipPrompt.isPeakHour("13:15"));
+        assertFalse(AiTipPrompt.isPeakHour(null));
+        assertFalse(AiTipPrompt.isPeakHour("x"));
+    }
+
+    @Test
+    public void promptSaysWhenItIsPeakHour() throws Exception {
+        TipRequest peak = new TipRequest(Collections.singletonList("rain"), Collections.<String>emptyList(),
+                "evening", "17:45", "en", null, null, false, false);
+        String prompt = AiTipPrompt.userPrompt(peak);
+        assertTrue(new JSONObject(prompt.substring(prompt.indexOf('{'))).getBoolean("peak_hour"));
+        assertTrue(AiTipPrompt.SYSTEM_INSTRUCTION.contains("peak_hour"));
+    }
 }
