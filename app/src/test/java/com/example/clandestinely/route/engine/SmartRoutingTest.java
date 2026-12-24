@@ -63,18 +63,18 @@ public class SmartRoutingTest {
     // ---------- mode from the weather ----------
 
     @Test
-    public void rainAndThunderstormSuggestDriest() {
-        assertEquals(RouteMode.DRIEST, ModeRecommender.recommend(Arrays.asList(Schema.STATE_RAIN)).getMode());
+    public void rainAndThunderstormSuggestSheltered() {
+        assertEquals(RouteMode.SHELTERED, ModeRecommender.recommend(Arrays.asList(Schema.STATE_RAIN)).getMode());
         ModeRecommender.Recommendation storm = ModeRecommender.recommend(
                 Arrays.asList(Schema.STATE_HEAT, Schema.STATE_THUNDERSTORM));
-        assertEquals(RouteMode.DRIEST, storm.getMode());   // wet weather wins over heat
+        assertEquals(RouteMode.SHELTERED, storm.getMode());   // the reason shown is the storm, not the heat
         assertEquals(Schema.STATE_THUNDERSTORM, storm.getReason());
     }
 
     @Test
-    public void heatAndUvSuggestShadiest() {
-        assertEquals(RouteMode.SHADIEST, ModeRecommender.recommend(Arrays.asList(Schema.STATE_HEAT)).getMode());
-        assertEquals(RouteMode.SHADIEST, ModeRecommender.recommend(Arrays.asList(Schema.STATE_UV)).getMode());
+    public void heatAndUvSuggestSheltered() {
+        assertEquals(RouteMode.SHELTERED, ModeRecommender.recommend(Arrays.asList(Schema.STATE_HEAT)).getMode());
+        assertEquals(RouteMode.SHELTERED, ModeRecommender.recommend(Arrays.asList(Schema.STATE_UV)).getMode());
     }
 
     @Test
@@ -143,8 +143,8 @@ public class SmartRoutingTest {
     @Test
     public void noHazardsMeansTheNormalRoute() {
         RouteFinder finder = new RouteFinder(tinyMap());
-        RoutePlanner.Plan plan = RoutePlanner.plan(finder, "A", "C", RouteMode.DRIEST, Collections.<String>emptySet());
-        assertEquals(finder.find("A", "C", RouteMode.DRIEST.cost()).getNodeIds(), plan.getRoute().getNodeIds());
+        RoutePlanner.Plan plan = RoutePlanner.plan(finder, "A", "C", RouteMode.SHELTERED, Collections.<String>emptySet());
+        assertEquals(finder.find("A", "C", RouteMode.SHELTERED.cost()).getNodeIds(), plan.getRoute().getNodeIds());
         assertEquals(0, plan.getHazardsAvoided());
     }
 

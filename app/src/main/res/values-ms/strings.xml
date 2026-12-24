@@ -97,11 +97,9 @@
     <string name="route_to">Ke</string>
     <string name="route_pick_hint">Pilih tempat mula dan destinasi anda</string>
     <string name="route_mode_fastest">Pantas</string>
-    <string name="route_mode_shadiest">Teduh</string>
-    <string name="route_mode_driest">Kering</string>
+    <string name="route_mode_sheltered">Berteduh</string>
     <string name="route_result">%1$s: %2$s m · kira-kira %3$d minit berjalan kaki</string>
-    <string name="route_result_roofed">%1$s · %2$s m berbumbung</string>
-    <string name="route_result_shade">%1$s · %2$d%% teduh</string>
+    <string name="route_result_sheltered">%1$s · %2$s m berbumbung · %3$d%% teduh</string>
     <string name="route_same_place">Anda sudah sampai. Pilih destinasi lain.</string>
     <string name="route_not_found">Tiada laluan berjalan kaki ditemui antara tempat-tempat ini</string>
     <string name="route_why_weather">%1$s kerana %2$s</string>

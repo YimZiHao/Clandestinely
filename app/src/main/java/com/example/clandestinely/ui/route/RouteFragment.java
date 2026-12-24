@@ -45,7 +45,7 @@ import java.util.function.Consumer;
  * M4 Route screen.
  * Week 5: shows the UM campus map with every place and path from campus_graph.json.
  * Week 6: pick From and To, and the Fastest route is drawn with its distance and walking time.
- * Week 7: Fastest / Shadiest / Driest buttons pick the route mode.
+ * Week 7: buttons pick the route mode (now Fastest / Sheltered).
  * Week 8: the weather picks the mode until the user taps one, routes go around reported
  * hazards, and a "why this route" line says why.
  * Intan's bottom navigation shows it with: new RouteFragment().
@@ -162,9 +162,8 @@ public class RouteFragment extends Fragment {
 
     /**
      * The words under the pickers, e.g.
-     * "Fastest: 1,295 m · about 16 min walk",
-     * "Driest: 1,418 m · about 18 min walk · 695 m roofed" or
-     * "Shadiest: 1,394 m · about 17 min walk · 54% shade".
+     * "Fastest: 1,295 m · about 16 min walk" or
+     * "Sheltered: 1,418 m · about 18 min walk · 695 m roofed · 55% shade".
      */
     private String describe(RouteResult result) {
         Route route = result.getRoute();
@@ -177,21 +176,17 @@ public class RouteFragment extends Fragment {
         RouteMode mode = result.getMode();
         String text = getString(R.string.route_result, getString(nameOf(mode)),
                 metres(route.getDistanceM()), route.getWalkingMinutes());
-        switch (mode) {
-            case DRIEST:
-                return getString(R.string.route_result_roofed, text, metres(route.getRoofedDistanceM()));
-            case SHADIEST:
-                return getString(R.string.route_result_shade, text,
-                        (int) Math.round(route.getAverageShade() * 100));
-            default:
-                return text;
+        if (mode == RouteMode.SHELTERED) {
+            return getString(R.string.route_result_sheltered, text, metres(route.getRoofedDistanceM()),
+                    (int) Math.round(route.getAverageShade() * 100));
         }
+        return text;
     }
 
     /**
      * The "why this route" line, e.g.
-     * "Driest because it's raining · Goes around 1 reported hazard" or
-     * "The weather suggests Shadiest, because it's very hot" (when the user picked another mode).
+     * "Sheltered because it's raining · Goes around 1 reported hazard" or
+     * "The weather suggests Sheltered, because it's very hot" (when the user picked another mode).
      * Empty when there's nothing to say.
      */
     private String explain(RouteResult result) {
@@ -250,23 +245,20 @@ public class RouteFragment extends Fragment {
 
     private static int nameOf(RouteMode mode) {
         switch (mode) {
-            case SHADIEST: return R.string.route_mode_shadiest;
-            case DRIEST:   return R.string.route_mode_driest;
+            case SHELTERED: return R.string.route_mode_sheltered;
             default:       return R.string.route_mode_fastest;
         }
     }
 
     private static int buttonFor(RouteMode mode) {
         switch (mode) {
-            case SHADIEST: return R.id.route_mode_shadiest;
-            case DRIEST:   return R.id.route_mode_driest;
+            case SHELTERED: return R.id.route_mode_sheltered;
             default:       return R.id.route_mode_fastest;
         }
     }
 
     private static RouteMode modeFor(int buttonId) {
-        if (buttonId == R.id.route_mode_shadiest) return RouteMode.SHADIEST;
-        if (buttonId == R.id.route_mode_driest) return RouteMode.DRIEST;
+        if (buttonId == R.id.route_mode_sheltered) return RouteMode.SHELTERED;
         return RouteMode.FASTEST;
     }
 

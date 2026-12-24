@@ -127,7 +127,7 @@ public class RouteViewModel extends AndroidViewModel {
         findRouteIfReady();
     }
 
-    /** Called when the user taps Fastest, Shadiest or Driest. From then on the weather no longer picks. */
+    /** Called when the user taps Fastest or Sheltered. From then on the weather no longer picks. */
     public void pickMode(RouteMode newMode) {
         if (newMode == mode) {
             return;   // same button again (e.g. after rotating, or we just checked it ourselves)

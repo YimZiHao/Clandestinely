@@ -62,8 +62,8 @@
       "sensitivity": null,
       "timeSlots": [],
       "priority": 1,
-      "en": "Rain is likely. Bring an umbrella and use the Driest route to stay under covered walkways.",
-      "ms": "Hujan dijangka. Bawa payung dan gunakan laluan Paling Kering untuk kekal di bawah laluan berbumbung.",
+      "en": "Rain is likely. Bring an umbrella and use the Sheltered route to stay under covered walkways.",
+      "ms": "Hujan dijangka. Bawa payung dan gunakan laluan Berteduh untuk kekal di bawah laluan berbumbung.",
       "source": "team"
     },
     {
@@ -105,8 +105,8 @@
       "sensitivity": "mobility",
       "timeSlots": [],
       "priority": 1,
-      "en": "Paths may be slippery or flooded. Use the Driest route, avoid ramps with standing water, and allow extra time.",
-      "ms": "Laluan mungkin licin atau banjir. Gunakan laluan Paling Kering, elakkan tanjakan yang bertakung air dan peruntukkan masa lebih.",
+      "en": "Paths may be slippery or flooded. Use the Sheltered route, avoid ramps with standing water, and allow extra time.",
+      "ms": "Laluan mungkin licin atau banjir. Gunakan laluan Berteduh, elakkan tanjakan yang bertakung air dan peruntukkan masa lebih.",
       "source": "team"
     },
     {
@@ -185,8 +185,8 @@
       "sensitivity": null,
       "timeSlots": [],
       "priority": 2,
-      "en": "Take the Shadiest route and walk at an easy pace. Rest in air-conditioned buildings along the way.",
-      "ms": "Gunakan laluan Paling Teduh dan berjalan perlahan. Berehat di bangunan berhawa dingin di sepanjang jalan.",
+      "en": "Take the Sheltered route and walk at an easy pace. Rest in air-conditioned buildings along the way.",
+      "ms": "Gunakan laluan Berteduh dan berjalan perlahan. Berehat di bangunan berhawa dingin di sepanjang jalan.",
       "source": "team"
     },
     {
@@ -337,8 +337,8 @@
       "sensitivity": "uv",
       "timeSlots": [],
       "priority": 1,
-      "en": "Strong UV can worsen sun-sensitive skin conditions. Cover up, use sunscreen and take the Shadiest route.",
-      "ms": "UV yang kuat boleh memburukkan keadaan kulit yang sensitif kepada matahari. Tutup kulit, pakai pelindung matahari dan gunakan laluan Paling Teduh.",
+      "en": "Strong UV can worsen sun-sensitive skin conditions. Cover up, use sunscreen and take the Sheltered route.",
+      "ms": "UV yang kuat boleh memburukkan keadaan kulit yang sensitif kepada matahari. Tutup kulit, pakai pelindung matahari dan gunakan laluan Berteduh.",
       "source": "who"
     }
   ]

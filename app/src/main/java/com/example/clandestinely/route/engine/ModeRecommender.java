@@ -8,12 +8,11 @@ import java.util.Collection;
  * Picks a route mode from the current weather (FR4.3), using Zi Hao's weather states
  * (Schema.STATE_..., shared through CurrentWeatherStates).
  *
- * PLACEHOLDER RULES. The team decides the final ones (PROJECT_PLAN section 5):
- * - thunderstorm or rain: Driest (stay under roofs)
- * - heat or high UV: Shadiest (stay in the shade)
+ * The rules (reasons in docs/route_weights.md):
+ * - thunderstorm, rain, heat or high UV: Sheltered (stay under roofs and in the shade)
  * - haze: Fastest (spend the least time outside)
  * - anything else: Fastest
- * Wet weather wins over heat, because getting soaked is worse than getting warm.
+ * When several apply, the reason shown is the most serious: thunderstorm, rain, heat, then UV.
  */
 public final class ModeRecommender {
 
@@ -42,10 +41,10 @@ public final class ModeRecommender {
 
     public static Recommendation recommend(Collection<String> states) {
         if (states != null) {
-            if (states.contains(Schema.STATE_THUNDERSTORM)) return new Recommendation(RouteMode.DRIEST, Schema.STATE_THUNDERSTORM);
-            if (states.contains(Schema.STATE_RAIN)) return new Recommendation(RouteMode.DRIEST, Schema.STATE_RAIN);
-            if (states.contains(Schema.STATE_HEAT)) return new Recommendation(RouteMode.SHADIEST, Schema.STATE_HEAT);
-            if (states.contains(Schema.STATE_UV)) return new Recommendation(RouteMode.SHADIEST, Schema.STATE_UV);
+            if (states.contains(Schema.STATE_THUNDERSTORM)) return new Recommendation(RouteMode.SHELTERED, Schema.STATE_THUNDERSTORM);
+            if (states.contains(Schema.STATE_RAIN)) return new Recommendation(RouteMode.SHELTERED, Schema.STATE_RAIN);
+            if (states.contains(Schema.STATE_HEAT)) return new Recommendation(RouteMode.SHELTERED, Schema.STATE_HEAT);
+            if (states.contains(Schema.STATE_UV)) return new Recommendation(RouteMode.SHELTERED, Schema.STATE_UV);
             if (states.contains(Schema.STATE_HAZE_UNHEALTHY)) return new Recommendation(RouteMode.FASTEST, Schema.STATE_HAZE_UNHEALTHY);
             if (states.contains(Schema.STATE_HAZE_SENSITIVE)) return new Recommendation(RouteMode.FASTEST, Schema.STATE_HAZE_SENSITIVE);
         }

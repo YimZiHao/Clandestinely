@@ -22,7 +22,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Checks the Shadiest and Driest modes (the weighted cost), first on a tiny made-up map,
+ * Checks the Sheltered mode (the weighted cost), first on a tiny made-up map,
  * then on the real campus graph. These tests check how the modes behave, not the exact
  * weights, so they keep passing when the team changes the placeholder numbers.
  */
@@ -58,17 +58,20 @@ public class RouteModeTest {
     }
 
     @Test
-    public void driestTakesTheLongerRoofedWay() {
-        Route route = new RouteFinder(tinyMap()).find("A", "C", RouteMode.DRIEST.cost());
+    public void shelteredTakesTheLongerRoofedShadedWay() {
+        Route route = new RouteFinder(tinyMap()).find("A", "C", RouteMode.SHELTERED.cost());
         assertNotNull(route);
         assertEquals(Arrays.asList("A", "C"), route.getNodeIds());
     }
 
     @Test
-    public void shadiestTakesTheLongerShadedWay() {
-        Route route = new RouteFinder(tinyMap()).find("A", "C", RouteMode.SHADIEST.cost());
-        assertNotNull(route);
-        assertEquals(Arrays.asList("A", "C"), route.getNodeIds());
+    public void shelteredCaresMoreAboutRainThanSun() {
+        // 100 m with a roof but full sun, versus 100 m in the open but fully shaded:
+        // the roof wins, because getting soaked is worse than getting warm.
+        Edge roofedSunny = edge("X-Y", "X", "Y", 100, true, 0.0);
+        Edge openShaded = edge("X-Z", "X", "Z", 100, false, 1.0);
+        EdgeCost cost = RouteMode.SHELTERED.cost();
+        assertTrue(cost.of(roofedSunny) < cost.of(openShaded));
     }
 
     @Test
@@ -96,11 +99,11 @@ public class RouteModeTest {
     @Test
     public void routeAddsUpRoofedMetresAndAverageShade() {
         Route fastest = new RouteFinder(tinyMap()).find("A", "C", RouteMode.FASTEST.cost());
-        Route driest = new RouteFinder(tinyMap()).find("A", "C", RouteMode.DRIEST.cost());
+        Route sheltered = new RouteFinder(tinyMap()).find("A", "C", RouteMode.SHELTERED.cost());
         assertEquals(0.0, fastest.getRoofedDistanceM(), 0.001);
         assertEquals(0.2, fastest.getAverageShade(), 0.001);
-        assertEquals(300.0, driest.getRoofedDistanceM(), 0.001);
-        assertEquals(0.9, driest.getAverageShade(), 0.001);
+        assertEquals(300.0, sheltered.getRoofedDistanceM(), 0.001);
+        assertEquals(0.9, sheltered.getAverageShade(), 0.001);
     }
 
     @Test
@@ -148,22 +151,28 @@ public class RouteModeTest {
         return metres;
     }
 
+    /** The weather part of the cost: rain weight x open-air metres + heat weight x sunny metres. */
+    private static double exposure(Route route) {
+        RouteWeights w = RouteMode.SHELTERED.getWeights();
+        return w.getRain() * openAirMetres(route) + w.getHeat() * sunnyMetres(route);
+    }
+
     @Test
-    public void fsktmToMainLibraryDriestIsMoreRoofed() throws Exception {
+    public void fsktmToMainLibrarySheltersMore() throws Exception {
         RouteFinder finder = new RouteFinder(realMap());
         Route fastest = finder.find("FSKTM", "LIB", RouteMode.FASTEST.cost());
-        Route driest = finder.find("FSKTM", "LIB", RouteMode.DRIEST.cost());
+        Route sheltered = finder.find("FSKTM", "LIB", RouteMode.SHELTERED.cost());
         assertNotNull(fastest);
-        assertNotNull(driest);
-        assertTrue("Driest should walk less in the open",
-                openAirMetres(driest) < openAirMetres(fastest));
-        assertTrue("Driest can't be shorter than Fastest",
-                driest.getDistanceM() >= fastest.getDistanceM() - 0.001);
+        assertNotNull(sheltered);
+        assertTrue("Sheltered should walk less in the open", openAirMetres(sheltered) < openAirMetres(fastest));
+        assertTrue("Sheltered should walk less in the sun", sunnyMetres(sheltered) < sunnyMetres(fastest));
+        assertTrue("Sheltered can't be shorter than Fastest",
+                sheltered.getDistanceM() >= fastest.getDistanceM() - 0.001);
     }
 
     /**
-     * For every pair of places: the Driest route never has more open-air metres than the Fastest,
-     * the Shadiest never has more sunny metres, and neither is shorter than the Fastest.
+     * For every pair of places: the Sheltered route is never more exposed to rain and sun (as the
+     * weights count it) than the Fastest, and never shorter than it.
      * (This is always true for any weights, so it checks the cost and the finder work together.)
      */
     @Test
@@ -174,22 +183,17 @@ public class RouteModeTest {
         for (Node a : graph.getPlaces()) {
             for (Node b : graph.getPlaces()) {
                 Route fastest = finder.find(a.getId(), b.getId(), RouteMode.FASTEST.cost());
-                Route driest = finder.find(a.getId(), b.getId(), RouteMode.DRIEST.cost());
-                Route shadiest = finder.find(a.getId(), b.getId(), RouteMode.SHADIEST.cost());
+                Route sheltered = finder.find(a.getId(), b.getId(), RouteMode.SHELTERED.cost());
                 String pair = a.getId() + "->" + b.getId();
-                if (fastest == null || driest == null || shadiest == null) {
+                if (fastest == null || sheltered == null) {
                     problems.add(pair + " has no route");
                     continue;
                 }
-                if (openAirMetres(driest) > openAirMetres(fastest) + 0.001) {
-                    problems.add(pair + " Driest is more open than Fastest");
+                if (exposure(sheltered) > exposure(fastest) + 0.001) {
+                    problems.add(pair + " Sheltered is more exposed than Fastest");
                 }
-                if (sunnyMetres(shadiest) > sunnyMetres(fastest) + 0.001) {
-                    problems.add(pair + " Shadiest is sunnier than Fastest");
-                }
-                if (driest.getDistanceM() < fastest.getDistanceM() - 0.001
-                        || shadiest.getDistanceM() < fastest.getDistanceM() - 0.001) {
-                    problems.add(pair + " a weather route is shorter than Fastest");
+                if (sheltered.getDistanceM() < fastest.getDistanceM() - 0.001) {
+                    problems.add(pair + " Sheltered is shorter than Fastest");
                 }
             }
         }
