@@ -12,6 +12,7 @@ import com.example.clandestinely.data.repository.HazardRepository;
 import com.example.clandestinely.route.data.GraphRepository;
 import com.example.clandestinely.route.engine.ModeRecommender;
 import com.example.clandestinely.route.engine.NearestEdge;
+import com.example.clandestinely.route.engine.NearestNode;
 import com.example.clandestinely.route.engine.RouteFinder;
 import com.example.clandestinely.route.engine.RouteMode;
 import com.example.clandestinely.route.engine.RoutePlanner;
@@ -48,6 +49,7 @@ public class RouteViewModel extends AndroidViewModel {
     private volatile CampusGraph loadedGraph;
     private volatile RouteFinder finder;   // ready once the graph has loaded
     private volatile String fromId;
+    private volatile boolean fromMyLocation;   // true when From is "My location" (fromId is then the nearest map point)
     private volatile String toId;
     private volatile RouteMode mode = RouteMode.FASTEST;   // the mode button that's picked
 
@@ -118,8 +120,28 @@ public class RouteViewModel extends AndroidViewModel {
     /** Called when the user picks where they're starting. */
     public void setFrom(String placeId) {
         fromId = placeId;
+        fromMyLocation = false;
         findRouteIfReady();
     }
+
+    /**
+     * "My location" (FR4.1): starts the route from the place or path junction closest to (lat, lon).
+     * Returns false (and changes nothing) if the user is more than 300 m from the campus map.
+     */
+    public boolean setFromMyLocation(double lat, double lon) {
+        CampusGraph graph = loadedGraph;
+        String nearest = graph == null ? null : NearestNode.find(graph, lat, lon, NearestNode.MY_LOCATION_RADIUS_M);
+        if (nearest == null) {
+            return false;
+        }
+        fromId = nearest;
+        fromMyLocation = true;
+        findRouteIfReady();
+        return true;
+    }
+
+    /** True when From is "My location" rather than a named place. */
+    public boolean isFromMyLocation() { return fromMyLocation; }
 
     /** Called when the user picks where they're going. */
     public void setTo(String placeId) {
@@ -202,6 +224,7 @@ public class RouteViewModel extends AndroidViewModel {
     private void findRouteIfReady() {
         final String from = fromId;
         final String to = toId;
+        final boolean startsFromUser = fromMyLocation;
         final RouteMode currentMode = mode;
         final ModeRecommender.Recommendation currentRecommendation = recommendation;
         final List<HazardReport> reports = hazardReports;
@@ -220,7 +243,7 @@ public class RouteViewModel extends AndroidViewModel {
             }
             lastRoute = found;
             result.postValue(new RouteResult(found, currentMode, currentRecommendation,
-                    plan.getHazardsAvoided(), plan.getHazardsOnRoute()));
+                    plan.getHazardsAvoided(), plan.getHazardsOnRoute(), startsFromUser));
         });
     }
 

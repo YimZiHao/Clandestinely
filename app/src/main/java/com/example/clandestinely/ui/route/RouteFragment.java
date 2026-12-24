@@ -1,6 +1,8 @@
 package com.example.clandestinely.ui.route;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -8,8 +10,11 @@ import android.widget.Filter;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -23,6 +28,8 @@ import com.example.clandestinely.route.engine.RouteMode;
 import com.example.clandestinely.route.model.CampusGraph;
 import com.example.clandestinely.route.model.Node;
 import com.example.clandestinely.route.model.Route;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.Priority;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
@@ -47,7 +54,7 @@ import java.util.function.Consumer;
  * Week 6: pick From and To, and the Fastest route is drawn with its distance and walking time.
  * Week 7: buttons pick the route mode (now Fastest / Sheltered).
  * Week 8: the weather picks the mode until the user taps one, routes go around reported
- * hazards, and a "why this route" line says why.
+ * hazards, and a "why this route" line says why. "My location" in From starts from where you are (FR4.1).
  * Intan's bottom navigation shows it with: new RouteFragment().
  */
 public class RouteFragment extends Fragment {
@@ -60,6 +67,18 @@ public class RouteFragment extends Fragment {
     private MapView mapView;
     private RouteViewModel viewModel;
     private HazardMarkerManager hazardMarkers;
+    private MaterialAutoCompleteTextView fromField;   // kept for "My location", which finishes later
+    private TextView resultText;
+
+    // Asks for location permission when the user picks "My location" and the app doesn't have it yet.
+    private final ActivityResultLauncher<String> locationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    findMyLocation();
+                } else {
+                    myLocationFailed(R.string.route_location_denied);
+                }
+            });
 
     public RouteFragment() {
         super(R.layout.fragment_route);
@@ -82,9 +101,9 @@ public class RouteFragment extends Fragment {
         ProgressBar progress = view.findViewById(R.id.route_progress);
         TextView errorText = view.findViewById(R.id.route_error);
         View pickerCard = view.findViewById(R.id.route_picker_card);
-        MaterialAutoCompleteTextView fromField = view.findViewById(R.id.route_from);
+        fromField = view.findViewById(R.id.route_from);
         MaterialAutoCompleteTextView toField = view.findViewById(R.id.route_to);
-        TextView resultText = view.findViewById(R.id.route_result);
+        resultText = view.findViewById(R.id.route_result);
         TextView whyText = view.findViewById(R.id.route_why);
         MaterialButtonToggleGroup modeGroup = view.findViewById(R.id.route_mode_group);
 
@@ -129,9 +148,9 @@ public class RouteFragment extends Fragment {
             CampusMapRenderer.draw(mapView, graph);
             hazardMarkers.refresh();   // Intan's hazard pins go on top after each redraw
             List<Node> places = placesByName(graph);
-            setUpPicker(fromField, places, viewModel::setFrom);
-            setUpPicker(toField, places, viewModel::setTo);
-            showPicked(fromField, graph, viewModel.getFromId());   // keeps the picks after rotating
+            setUpPicker(fromField, places, viewModel::setFrom, true);   // From also offers "My location"
+            setUpPicker(toField, places, viewModel::setTo, false);
+            showPickedFrom(graph);   // keeps the picks after rotating
             showPicked(toField, graph, viewModel.getToId());
             pickerCard.setVisibility(View.VISIBLE);
         });
@@ -206,6 +225,9 @@ public class RouteFragment extends Fragment {
         } else if (result.getMode() == RouteMode.FASTEST) {
             parts.add(getString(R.string.route_why_fine));
         }
+        if (result.isFromMyLocation()) {
+            parts.add(getString(R.string.route_why_from_you));
+        }
         int avoided = result.getHazardsAvoided();
         if (avoided > 0) {
             parts.add(getResources().getQuantityString(R.plurals.route_why_avoided, avoided, avoided));
@@ -269,14 +291,84 @@ public class RouteFragment extends Fragment {
         return places;
     }
 
-    /** Fills one picker with place names and tells the ViewModel which place was chosen. */
-    private void setUpPicker(MaterialAutoCompleteTextView field, List<Node> places, Consumer<String> onPick) {
+    /**
+     * Fills one picker with place names and tells the ViewModel which place was chosen.
+     * With withMyLocation, the first item is "My location" (FR4.1).
+     */
+    private void setUpPicker(MaterialAutoCompleteTextView field, List<Node> places, Consumer<String> onPick,
+                             boolean withMyLocation) {
         List<String> names = new ArrayList<>();
+        if (withMyLocation) {
+            names.add(getString(R.string.route_my_location));
+        }
         for (Node place : places) {
             names.add(place.getName());
         }
         field.setAdapter(new ShowAllAdapter(requireContext(), names));
-        field.setOnItemClickListener((parent, item, position, id) -> onPick.accept(places.get(position).getId()));
+        field.setOnItemClickListener((parent, item, position, id) -> {
+            if (withMyLocation && position == 0) {
+                useMyLocation();
+            } else {
+                onPick.accept(places.get(withMyLocation ? position - 1 : position).getId());
+            }
+        });
+    }
+
+    /** Puts the current From pick back in its box: "My location" or the place's name. */
+    private void showPickedFrom(@Nullable CampusGraph graph) {
+        if (fromField == null) {
+            return;
+        }
+        if (viewModel.isFromMyLocation()) {
+            fromField.setText(getString(R.string.route_my_location), false);
+        } else if (graph != null && viewModel.getFromId() != null) {
+            showPicked(fromField, graph, viewModel.getFromId());
+        } else {
+            fromField.setText("", false);
+        }
+    }
+
+    /** "My location" was picked: ask for permission if needed, then find the user. */
+    private void useMyLocation() {
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED) {
+            findMyLocation();
+        } else {
+            locationPermission.launch(Manifest.permission.ACCESS_FINE_LOCATION);
+        }
+    }
+
+    /** Gets one GPS fix (same way as the Report form) and starts the route from the closest map point. */
+    private void findMyLocation() {
+        if (resultText != null) {
+            resultText.setText(R.string.route_locating);
+        }
+        try {
+            LocationServices.getFusedLocationProviderClient(requireContext())
+                    .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+                    .addOnSuccessListener(location -> {
+                        if (!isAdded()) return;
+                        if (location == null) {
+                            myLocationFailed(R.string.route_location_failed);
+                        } else if (!viewModel.setFromMyLocation(location.getLatitude(), location.getLongitude())) {
+                            myLocationFailed(R.string.route_location_off_campus);
+                        }
+                        // On success the route arrives through getResult() like any other pick.
+                    })
+                    .addOnFailureListener(e -> {
+                        if (isAdded()) myLocationFailed(R.string.route_location_failed);
+                    });
+        } catch (SecurityException e) {
+            myLocationFailed(R.string.route_location_denied);
+        }
+    }
+
+    /** Says why "My location" didn't work and puts the previous From pick back. */
+    private void myLocationFailed(int message) {
+        if (resultText != null) {
+            resultText.setText(message);
+        }
+        showPickedFrom(viewModel.getGraph().getValue());
     }
 
     /** Puts an already-picked place's name back into a picker (e.g. after rotating the phone). */
@@ -327,6 +419,8 @@ public class RouteFragment extends Fragment {
             mapView = null;
         }
         hazardMarkers = null;
+        fromField = null;
+        resultText = null;
         super.onDestroyView();
     }
 

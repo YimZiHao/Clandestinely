@@ -62,6 +62,13 @@
     <string name="route_result_sheltered">%1$s · %2$s m roofed · %3$d%% shade</string>
     <string name="route_same_place">You\'re already there. Pick a different destination.</string>
     <string name="route_not_found">No walking route found between these places</string>
+    <!-- My location (FR4.1) -->
+    <string name="route_my_location">My location</string>
+    <string name="route_locating">Finding where you are…</string>
+    <string name="route_location_denied">Allow location to start from where you are, or pick a place</string>
+    <string name="route_location_failed">Couldn\'t get your location. Try again, or pick a place</string>
+    <string name="route_location_off_campus">You seem to be more than 300 m from any campus path. Pick a place instead</string>
+    <string name="route_why_from_you">From the campus path closest to you</string>
     <!-- Week 8: why this route -->
     <string name="route_why_weather">%1$s because %2$s</string>
     <string name="route_why_suggest">The weather suggests %1$s, because %2$s</string>

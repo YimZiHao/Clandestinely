@@ -14,14 +14,16 @@ public final class RouteResult {
     private final ModeRecommender.Recommendation recommendation;
     private final int hazardsAvoided;
     private final int hazardsOnRoute;
+    private final boolean fromMyLocation;
 
     RouteResult(@Nullable Route route, RouteMode mode, ModeRecommender.Recommendation recommendation,
-                int hazardsAvoided, int hazardsOnRoute) {
+                int hazardsAvoided, int hazardsOnRoute, boolean fromMyLocation) {
         this.route = route;
         this.mode = mode;
         this.recommendation = recommendation;
         this.hazardsAvoided = hazardsAvoided;
         this.hazardsOnRoute = hazardsOnRoute;
+        this.fromMyLocation = fromMyLocation;
     }
 
     /** The route, or null if there's no way to walk between the two places. */
@@ -38,4 +40,7 @@ public final class RouteResult {
 
     /** Paths with a reported hazard this route still uses, because there was no other way. */
     public int getHazardsOnRoute() { return hazardsOnRoute; }
+
+    /** True when the route starts from "My location" (the map point closest to the user). */
+    public boolean isFromMyLocation() { return fromMyLocation; }
 }

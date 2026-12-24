@@ -102,6 +102,12 @@
     <string name="route_result_sheltered">%1$s · %2$s m berbumbung · %3$d%% teduh</string>
     <string name="route_same_place">Anda sudah sampai. Pilih destinasi lain.</string>
     <string name="route_not_found">Tiada laluan berjalan kaki ditemui antara tempat-tempat ini</string>
+    <string name="route_my_location">Lokasi saya</string>
+    <string name="route_locating">Mencari lokasi anda…</string>
+    <string name="route_location_denied">Benarkan lokasi untuk bermula dari tempat anda, atau pilih tempat</string>
+    <string name="route_location_failed">Tidak dapat mengesan lokasi anda. Cuba lagi, atau pilih tempat</string>
+    <string name="route_location_off_campus">Anda kelihatan lebih 300 m dari mana-mana laluan kampus. Sila pilih tempat</string>
+    <string name="route_why_from_you">Dari laluan kampus paling dekat dengan anda</string>
     <string name="route_why_weather">%1$s kerana %2$s</string>
     <string name="route_why_suggest">Cuaca mencadangkan %1$s, kerana %2$s</string>
     <string name="route_why_fine">Pantas, kerana cuaca baik sekarang</string>
