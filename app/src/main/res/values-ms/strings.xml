@@ -104,6 +104,20 @@
     <string name="route_result_shade">%1$s · %2$d%% teduh</string>
     <string name="route_same_place">Anda sudah sampai. Pilih destinasi lain.</string>
     <string name="route_not_found">Tiada laluan berjalan kaki ditemui antara tempat-tempat ini</string>
+    <string name="route_why_weather">%1$s kerana %2$s</string>
+    <string name="route_why_suggest">Cuaca mencadangkan %1$s, kerana %2$s</string>
+    <string name="route_why_fine">Pantas, kerana cuaca baik sekarang</string>
+    <string name="route_reason_rain">hujan sedang turun</string>
+    <string name="route_reason_thunderstorm">ada ribut petir</string>
+    <string name="route_reason_heat">cuaca sangat panas</string>
+    <string name="route_reason_uv">indeks UV tinggi</string>
+    <string name="route_reason_haze">udara berjerebu, jadi kurangkan masa di luar</string>
+    <plurals name="route_why_avoided">
+        <item quantity="other">Mengelak %d bahaya yang dilaporkan</item>
+    </plurals>
+    <plurals name="route_why_passes">
+        <item quantity="other">Melalui %d bahaya yang dilaporkan kerana tiada jalan lain</item>
+    </plurals>
 
     <!-- M5 Report screen -->
     <string name="report_title">Laporkan bahaya</string>

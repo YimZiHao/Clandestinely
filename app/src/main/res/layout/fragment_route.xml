@@ -106,6 +106,16 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/route_pick_hint"
                 android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+            <!-- Week 8: why this route, e.g. "Driest because it's raining · Goes around 1 reported hazard" -->
+            <TextView
+                android:id="@+id/route_why"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textStyle="italic"
+                android:visibility="gone" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

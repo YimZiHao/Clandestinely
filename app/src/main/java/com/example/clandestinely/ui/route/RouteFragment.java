@@ -14,8 +14,11 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.clandestinely.R;
+import com.example.clandestinely.data.model.Schema;
+import com.example.clandestinely.data.repository.CurrentWeatherStates;
 import com.example.clandestinely.data.repository.HazardRepository;
 import com.example.clandestinely.ui.report.HazardMarkerManager;
+import com.example.clandestinely.route.engine.ModeRecommender;
 import com.example.clandestinely.route.engine.RouteMode;
 import com.example.clandestinely.route.model.CampusGraph;
 import com.example.clandestinely.route.model.Node;
@@ -43,6 +46,8 @@ import java.util.function.Consumer;
  * Week 5: shows the UM campus map with every place and path from campus_graph.json.
  * Week 6: pick From and To, and the Fastest route is drawn with its distance and walking time.
  * Week 7: Fastest / Shadiest / Driest buttons pick the route mode.
+ * Week 8: the weather picks the mode until the user taps one, routes go around reported
+ * hazards, and a "why this route" line says why.
  * Intan's bottom navigation shows it with: new RouteFragment().
  */
 public class RouteFragment extends Fragment {
@@ -80,6 +85,7 @@ public class RouteFragment extends Fragment {
         MaterialAutoCompleteTextView fromField = view.findViewById(R.id.route_from);
         MaterialAutoCompleteTextView toField = view.findViewById(R.id.route_to);
         TextView resultText = view.findViewById(R.id.route_result);
+        TextView whyText = view.findViewById(R.id.route_why);
         MaterialButtonToggleGroup modeGroup = view.findViewById(R.id.route_mode_group);
 
         mapView = view.findViewById(R.id.campus_map);
@@ -108,9 +114,14 @@ public class RouteFragment extends Fragment {
         modeGroup.check(buttonFor(viewModel.getMode()));
         modeGroup.addOnButtonCheckedListener((group, buttonId, isChecked) -> {
             if (isChecked) {
-                viewModel.setMode(modeFor(buttonId));
+                viewModel.pickMode(modeFor(buttonId));   // does nothing if it's already the mode
             }
         });
+        // When the weather picks a mode, move the button to it.
+        viewModel.getModeLive().observe(getViewLifecycleOwner(), mode -> modeGroup.check(buttonFor(mode)));
+
+        // Zi Hao's weather states (e.g. ["rain"]) decide the suggested mode.
+        CurrentWeatherStates.get().observe(getViewLifecycleOwner(), viewModel::onWeatherStates);
 
         // 1. When the map data is loaded: draw it and fill the two pickers.
         viewModel.getGraph().observe(getViewLifecycleOwner(), graph -> {
@@ -125,9 +136,10 @@ public class RouteFragment extends Fragment {
             pickerCard.setVisibility(View.VISIBLE);
         });
 
-        // 2. When a route is found: draw it and say how long it is.
+        // 2. When a route is found: draw it, say how long it is and why it was picked.
         //    Only a NEW route moves the camera; showing the same route again leaves the map where the user put it.
-        viewModel.getRoute().observe(getViewLifecycleOwner(), route -> {
+        viewModel.getResult().observe(getViewLifecycleOwner(), result -> {
+            Route route = result.getRoute();
             CampusGraph graph = viewModel.getGraph().getValue();
             if (graph != null) {
                 CampusMapRenderer.showRoute(mapView, graph, route);
@@ -135,7 +147,10 @@ public class RouteFragment extends Fragment {
                     CampusMapRenderer.zoomToRoute(mapView, graph, route);
                 }
             }
-            resultText.setText(describe(route));
+            resultText.setText(describe(result));
+            String why = explain(result);
+            whyText.setText(why);
+            whyText.setVisibility(why.isEmpty() ? View.GONE : View.VISIBLE);
         });
 
         viewModel.getLoadError().observe(getViewLifecycleOwner(), message -> {
@@ -151,14 +166,15 @@ public class RouteFragment extends Fragment {
      * "Driest: 1,418 m · about 18 min walk · 695 m roofed" or
      * "Shadiest: 1,394 m · about 17 min walk · 54% shade".
      */
-    private String describe(@Nullable Route route) {
+    private String describe(RouteResult result) {
+        Route route = result.getRoute();
         if (route == null) {
             return getString(R.string.route_not_found);
         }
         if (route.getEdges().isEmpty()) {
             return getString(R.string.route_same_place);
         }
-        RouteMode mode = viewModel.getRouteMode();
+        RouteMode mode = result.getMode();
         String text = getString(R.string.route_result, getString(nameOf(mode)),
                 metres(route.getDistanceM()), route.getWalkingMinutes());
         switch (mode) {
@@ -169,6 +185,61 @@ public class RouteFragment extends Fragment {
                         (int) Math.round(route.getAverageShade() * 100));
             default:
                 return text;
+        }
+    }
+
+    /**
+     * The "why this route" line, e.g.
+     * "Driest because it's raining · Goes around 1 reported hazard" or
+     * "The weather suggests Shadiest, because it's very hot" (when the user picked another mode).
+     * Empty when there's nothing to say.
+     */
+    private String explain(RouteResult result) {
+        Route route = result.getRoute();
+        if (route == null || route.getEdges().isEmpty()) {
+            return "";
+        }
+        List<String> parts = new ArrayList<>();
+        ModeRecommender.Recommendation suggested = result.getRecommendation();
+        int reason = reasonText(suggested.getReason());
+        if (reason != 0) {
+            if (suggested.getMode() == result.getMode()) {
+                parts.add(getString(R.string.route_why_weather, getString(nameOf(result.getMode())), getString(reason)));
+            } else {
+                parts.add(getString(R.string.route_why_suggest, getString(nameOf(suggested.getMode())), getString(reason)));
+            }
+        } else if (result.getMode() == RouteMode.FASTEST) {
+            parts.add(getString(R.string.route_why_fine));
+        }
+        int avoided = result.getHazardsAvoided();
+        if (avoided > 0) {
+            parts.add(getResources().getQuantityString(R.plurals.route_why_avoided, avoided, avoided));
+        }
+        int passed = result.getHazardsOnRoute();
+        if (passed > 0) {
+            parts.add(getResources().getQuantityString(R.plurals.route_why_passes, passed, passed));
+        }
+        StringBuilder text = new StringBuilder();
+        for (String part : parts) {
+            if (text.length() > 0) {
+                text.append(" · ");
+            }
+            text.append(part);
+        }
+        return text.toString();
+    }
+
+    /** The words for a weather state, e.g. "it's raining". 0 if there's nothing to say. */
+    private static int reasonText(@Nullable String state) {
+        if (state == null) return 0;
+        switch (state) {
+            case Schema.STATE_THUNDERSTORM:   return R.string.route_reason_thunderstorm;
+            case Schema.STATE_RAIN:           return R.string.route_reason_rain;
+            case Schema.STATE_HEAT:           return R.string.route_reason_heat;
+            case Schema.STATE_UV:             return R.string.route_reason_uv;
+            case Schema.STATE_HAZE_SENSITIVE:
+            case Schema.STATE_HAZE_UNHEALTHY: return R.string.route_reason_haze;
+            default:                          return 0;
         }
     }
 
@@ -228,11 +299,13 @@ public class RouteFragment extends Fragment {
     public void onStart() {
         super.onStart();
         if (hazardMarkers != null) hazardMarkers.start();
+        if (viewModel != null) viewModel.startHazards();
     }
 
     @Override
     public void onStop() {
         if (hazardMarkers != null) hazardMarkers.stop();
+        if (viewModel != null) viewModel.stopHazards();
         super.onStop();
     }
 

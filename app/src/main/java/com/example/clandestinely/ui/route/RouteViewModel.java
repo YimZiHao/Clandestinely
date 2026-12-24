@@ -7,12 +7,22 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.clandestinely.data.model.HazardReport;
+import com.example.clandestinely.data.repository.HazardRepository;
 import com.example.clandestinely.route.data.GraphRepository;
+import com.example.clandestinely.route.engine.ModeRecommender;
+import com.example.clandestinely.route.engine.NearestEdge;
 import com.example.clandestinely.route.engine.RouteFinder;
 import com.example.clandestinely.route.engine.RouteMode;
+import com.example.clandestinely.route.engine.RoutePlanner;
 import com.example.clandestinely.route.model.CampusGraph;
 import com.example.clandestinely.route.model.Route;
+import com.google.firebase.firestore.ListenerRegistration;
 
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -21,21 +31,36 @@ import java.util.concurrent.Executors;
  * which places and route mode the user picked, and finds the route (also in the background).
  * It also remembers where the user left the map (centre and zoom). It is shared with the
  * activity, so all of this survives rotating the phone and switching tabs.
+ * Week 8 (FR4.3): until the user taps a mode, the weather picks it, and routes go around
+ * paths with an active hazard report.
  * The screen (RouteFragment) only watches it and draws.
  */
 public class RouteViewModel extends AndroidViewModel {
 
     private final MutableLiveData<CampusGraph> graph = new MutableLiveData<>();
     private final MutableLiveData<String> loadError = new MutableLiveData<>();
-    private final MutableLiveData<Route> route = new MutableLiveData<>();
+    private final MutableLiveData<RouteResult> result = new MutableLiveData<>();
+    private final MutableLiveData<RouteMode> modeLive = new MutableLiveData<>(RouteMode.FASTEST);
     private final ExecutorService background = Executors.newSingleThreadExecutor();
     private final GraphRepository repository;
+    private final HazardRepository hazardRepository = new HazardRepository();
 
+    private volatile CampusGraph loadedGraph;
     private volatile RouteFinder finder;   // ready once the graph has loaded
-    private String fromId;
-    private String toId;
-    private volatile RouteMode mode = RouteMode.FASTEST;        // the mode button that's picked
-    private volatile RouteMode routeMode = RouteMode.FASTEST;   // the mode the shown route was found with
+    private volatile String fromId;
+    private volatile String toId;
+    private volatile RouteMode mode = RouteMode.FASTEST;   // the mode button that's picked
+
+    /** False until the user taps a mode themselves. Until then, the weather picks the mode. */
+    private volatile boolean userPickedMode;
+    private volatile ModeRecommender.Recommendation recommendation = ModeRecommender.recommend(null);
+
+    // Active hazard reports (Ammar's HazardRepository), and the paths they were on last time we looked.
+    private ListenerRegistration hazardListener;
+    private volatile List<HazardReport> hazardReports = Collections.emptyList();
+    private volatile Set<String> lastHazardEdges = Collections.emptySet();
+
+    private Route lastRoute;   // only used on the background thread
 
     /** True when a newly found route hasn't been zoomed to yet (see takeZoomRequest). */
     private volatile boolean zoomToNewRoute;
@@ -57,18 +82,15 @@ public class RouteViewModel extends AndroidViewModel {
     /** A message if the graph could not be loaded. */
     public LiveData<String> getLoadError() { return loadError; }
 
-    /**
-     * The current route. Nothing until both places are picked; then a Route,
-     * or null if there's no way to walk between them.
-     */
-    public LiveData<Route> getRoute() { return route; }
+    /** The current route and why it was picked. Nothing until both places are picked. */
+    public LiveData<RouteResult> getResult() { return result; }
+
+    /** The mode button that should look picked. Changes when the user taps one, or the weather picks one. */
+    public LiveData<RouteMode> getModeLive() { return modeLive; }
 
     public String getFromId() { return fromId; }
     public String getToId() { return toId; }
     public RouteMode getMode() { return mode; }
-
-    /** Which mode the current route was found with (for the words under the pickers). */
-    public RouteMode getRouteMode() { return routeMode; }
 
     /**
      * Returns true once for each newly found route, then false until the next one. The screen
@@ -105,19 +127,69 @@ public class RouteViewModel extends AndroidViewModel {
         findRouteIfReady();
     }
 
-    /** Called when the user taps Fastest, Shadiest or Driest. */
-    public void setMode(RouteMode newMode) {
+    /** Called when the user taps Fastest, Shadiest or Driest. From then on the weather no longer picks. */
+    public void pickMode(RouteMode newMode) {
         if (newMode == mode) {
-            return;   // same button again (e.g. after rotating): nothing to do
+            return;   // same button again (e.g. after rotating, or we just checked it ourselves)
         }
+        userPickedMode = true;
         mode = newMode;
+        modeLive.setValue(newMode);
         findRouteIfReady();
+    }
+
+    /** Called with Zi Hao's current weather states (CurrentWeatherStates) whenever they change. */
+    public void onWeatherStates(List<String> states) {
+        ModeRecommender.Recommendation latest = ModeRecommender.recommend(states);
+        if (latest.sameAs(recommendation)) {
+            return;
+        }
+        recommendation = latest;
+        if (!userPickedMode && latest.getMode() != mode) {
+            mode = latest.getMode();
+            modeLive.setValue(mode);
+        }
+        findRouteIfReady();   // also refreshes the "why this route" line
+    }
+
+    /** Starts listening to active hazard reports (call when the screen shows). */
+    public void startHazards() {
+        if (hazardListener != null) {
+            return;
+        }
+        hazardListener = hazardRepository.listenToActiveReports(new HazardRepository.ReportsListener() {
+            @Override
+            public void onReports(@NonNull List<HazardReport> reports) {
+                hazardReports = reports;
+                // Only find the route again if the hazards actually moved to different paths.
+                background.execute(() -> {
+                    CampusGraph graph = loadedGraph;
+                    if (graph != null && !hazardEdges(graph, reports).equals(lastHazardEdges)) {
+                        findRouteIfReady();
+                    }
+                });
+            }
+
+            @Override
+            public void onError(@NonNull Exception e) {
+                // Keep the last reports we had. Routing still works without them.
+            }
+        });
+    }
+
+    /** Stops listening (call when the screen hides). */
+    public void stopHazards() {
+        if (hazardListener != null) {
+            hazardListener.remove();
+            hazardListener = null;
+        }
     }
 
     private void loadGraph() {
         background.execute(() -> {
             try {
                 CampusGraph loaded = repository.load();
+                loadedGraph = loaded;
                 finder = new RouteFinder(loaded);
                 graph.postValue(loaded);
             } catch (Exception e) {
@@ -131,20 +203,60 @@ public class RouteViewModel extends AndroidViewModel {
         final String from = fromId;
         final String to = toId;
         final RouteMode currentMode = mode;
+        final ModeRecommender.Recommendation currentRecommendation = recommendation;
+        final List<HazardReport> reports = hazardReports;
         final RouteFinder currentFinder = finder;
-        if (from == null || to == null || currentFinder == null) {
+        final CampusGraph graph = loadedGraph;
+        if (from == null || to == null || currentFinder == null || graph == null) {
             return;
         }
         background.execute(() -> {
-            Route found = currentFinder.find(from, to, currentMode.cost());
-            routeMode = currentMode;
-            zoomToNewRoute = true;      // a new route: zoom to it once
-            route.postValue(found);
+            Set<String> hazards = hazardEdges(graph, reports);
+            lastHazardEdges = hazards;
+            RoutePlanner.Plan plan = RoutePlanner.plan(currentFinder, from, to, currentMode, hazards);
+            Route found = plan.getRoute();
+            if (!sameRoute(found, lastRoute)) {
+                zoomToNewRoute = true;  // a different route: zoom to it once
+            }
+            lastRoute = found;
+            result.postValue(new RouteResult(found, currentMode, currentRecommendation,
+                    plan.getHazardsAvoided(), plan.getHazardsOnRoute()));
         });
+    }
+
+    /**
+     * The paths that active hazard reports are on. A report that doesn't say which path it's on
+     * (the Report form saves only the GPS pin) counts for the closest path within 30 m, if any.
+     */
+    private static Set<String> hazardEdges(CampusGraph graph, List<HazardReport> reports) {
+        long now = System.currentTimeMillis();
+        Set<String> edges = new HashSet<>();
+        for (HazardReport report : reports) {
+            if (!report.isActiveAt(now)) {
+                continue;
+            }
+            String edgeId = report.nearestEdgeId;
+            if (edgeId == null && report.location != null) {
+                edgeId = NearestEdge.find(graph, report.location.getLatitude(),
+                        report.location.getLongitude(), NearestEdge.HAZARD_RADIUS_M);
+            }
+            if (edgeId != null) {
+                edges.add(edgeId);
+            }
+        }
+        return edges;
+    }
+
+    private static boolean sameRoute(Route a, Route b) {
+        if (a == null || b == null) {
+            return a == b;
+        }
+        return a.getNodeIds().equals(b.getNodeIds());
     }
 
     @Override
     protected void onCleared() {
+        stopHazards();
         background.shutdownNow();
     }
 }
