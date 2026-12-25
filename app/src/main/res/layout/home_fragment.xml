@@ -76,12 +76,20 @@
                         android:layout_height="wrap_content"
                         android:padding="24dp">
 
+                        <!-- One line that shrinks to fit the card, so at the largest text size
+                             "31°C" doesn't wrap and overlap itself (test log, M1). Normal size stays 98sp. -->
                         <TextView
                             android:id="@+id/TVTemperature"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:maxLines="1"
                             android:textAppearance="?attr/textAppearanceHeadlineLarge"
                             android:textSize="98sp"
+                            app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="40sp"
+                            app:autoSizeMaxTextSize="98sp"
+                            app:autoSizeStepGranularity="2sp"
                             android:textColor="@color/accent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
