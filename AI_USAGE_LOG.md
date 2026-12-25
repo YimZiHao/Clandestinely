@@ -11,27 +11,30 @@ UM AI policy Level 2 (limited use). One entry per AI-assisted session that produ
 
 ## 2026-11-08 — Daniel Vivian Menezes — M6 Onboarding
 - Tool: Claude Code
-- Prompt(s) (summarised): build the Week 5 task "M6: onboarding screens (3 slides + permissions)"; follow Intan's design style with a few adjustments (for example a plainer font); keep it simple; use icons from a public icon repo, not AI-generated ones.
-- Output used:
-  - `ui/onboarding/OnboardingActivity.java`, `ui/onboarding/OnboardingAdapter.java`
-  - `layout/activity_onboarding.xml`, `layout/item_onboarding_slide.xml`
-  - `values/strings_onboarding.xml`, `values/styles_onboarding.xml`
-  - `drawable/ic_onb_*.xml` (Iconoir icons, MIT licence, converted from the public repo's SVGs), `drawable/bg_onb_circle.xml`, `drawable/onb_dot.xml`
-  - `AndroidManifest.xml` (onboarding is now the launcher; location + notification permissions)
-  - ViewPager2 dependency in `gradle/libs.versions.toml` and `app/build.gradle.kts`
-- Design input: Intan's Figma Welcome page (colours, pill buttons) and flow board ("location denied → choose location manually"). Font changed to Android's built-in sans-serif on these screens only.
-- Verification: built with `./gradlew assembleDebug`; unit tests pass. Tested on the emulator (API 37):
-  - fresh install shows the slides; swipe, Next, dots and Skip work;
-  - both Allow buttons show the system dialog and change to "Allowed ✓";
-  - Get started opens sign-in, also with both permissions denied;
-  - Back on the permissions page returns to the slides;
-  - relaunching skips onboarding.
+- Prompt(s): move the Kotlin project into the new Java project; push the branch.
+- Output used: Claude moved the repo history, `README.md` and `docs/` into the Java + XML project Zi Hao created in Android Studio, renamed the package to `clandestinely`, and committed it on `switch-to-java`.
+- Decisions by team: Java + XML instead of Kotlin + Compose.
+- Verification: `./gradlew assembleDebug testDebugUnitTest` passed; merged in PR #5. Not run on an emulator in that session.
 
-## 2026-11-08 — Zi Hao — M1 Weather (WeatherRepository, Home Screen)
+## 2026-11-08 — Daniel Vivian Menezes — M6 Onboarding
 - Tool: Claude Code
-- Prompt(s): "What am I missing out in sprint week 5?"; "what exception should I catch for response.body"; "What's wrong with usaqi?"; "is my backend done now?"; "where should I add permissions in manifest?"; "help me do 1 to 3" (fix the missing `return` after the forecast error check, show weather when the AQI call fails, clean up the `usAqi` array / redundant returns / `cahce` typo).
-- Output used: Review comments and explanations (Retrofit `onResponse` vs `onFailure`, async `enqueue` ordering bug, separate air-quality host). Zi Hao wrote the AQI call, the `temperature` field, `AQI_FIELDS` and the INTERNET permission without AI-written code, based on those explanations. Claude edited `data/repository/WeatherRepository.java`: `return` after the forecast error check, new `publish(...)` and `fallbackAqi()` helpers, `AQI_UNAVAILABLE = -1` constant, removed the `int[]` workaround and redundant returns, fixed the `cahce` typo.
-- Verification: `./gradlew :app:compileDebugJavaWithJavac` passes. Later built and run in Android Studio by Zi Hao: live weather data did not work (the Home screen didn't update).
+- Prompt(s): build the onboarding screens (3 slides + permissions) in Intan's design style, kept simple, with icons from a public icon repo instead of AI-generated ones.
+- Output used: Claude wrote the onboarding screens (`ui/onboarding/`, their layouts, strings and styles), added the Iconoir icons (MIT licence), made onboarding the launcher with location and notification permissions, and added ViewPager2.
+- Decisions by Daniel: follow Intan's Figma Welcome page and flow board; plainer built-in font on these screens only.
+- Verification: build and unit tests pass. Tested on the emulator: slides, Next, dots and Skip work; both Allow buttons show the system dialog; Get started opens sign-in even with permissions denied; relaunching skips onboarding.
+
+## 2026-11-08 — Zi Hao — M1 Weather (WeatherRepository, Home screen)
+- Tool: Claude Code
+- Prompt(s): what's missing for Week 5; which exception to catch for `response.body`; what's wrong with `usAqi`; where to add permissions; fix the three review points.
+- Output used: explanations and review comments (Retrofit callbacks, an async ordering bug, the separate air-quality host). Zi Hao wrote the AQI call, `temperature` field, `AQI_FIELDS` and INTERNET permission himself. Claude edited `WeatherRepository` (missing `return`, `publish()` and `fallbackAqi()` helpers, removed workarounds, fixed a typo).
+- Verification: compiles. Run by Zi Hao: live weather did not show yet (fixed on 11-12).
+
+## 2026-11-09 — Zi Hao — M1 Weather (Home screen layout, weather summary)
+- Tool: Claude Code
+- Prompt(s): how to build the Home weather card from the mockup as a fragment; card sizes; use the project's colour scheme; connect the text views to the weather repository; why AQI shows "unavailable"; add emojis to the summaries.
+- Output used: Claude wrote `home_fragment.xml` and `bg_home_outer.xml` and edited `strings.xml` and `HomeFragment` (view ids). Explanations only, Zi Hao wrote the code: the Repository → ViewModel → Fragment flow, the AQI URL bug, `WeatherClassifier`, passing `weather_code` through.
+- Decisions by Zi Hao: layout from the mockup, summary wording, emoji choice. Thresholds from `docs/weather_rules.md`.
+- Verification: resources and `HomeFragment` compile. <Zi Hao to add how he tested it>
 
 ## 2026-11-09 — Zi Hao — M1 Weather (Home screen layout, weather summary)
 - Tool: Claude Code
