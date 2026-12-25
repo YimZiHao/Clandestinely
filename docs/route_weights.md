@@ -22,7 +22,7 @@ Hazard penalty: **10,000 m** per path with an active report.
 
 ## How we picked w_rain and w_heat
 
-We tried different weights on all 253 pairs of the 23 places in `data/campus_graph.json` and
+We tried different weights on all 253 pairs of the 23 places then in `data/campus_graph.json` and
 compared each route with the Fastest one (run with `RouteFinder` and `WeightedCost`, 2026-12-24).
 
 - **Open-air cut**: how much less of the walk has no roof.
@@ -71,6 +71,11 @@ We kept the two values we had already picked: **w_rain = 2, w_heat = 1**.
 - The worst trips are short ones (e.g. Clinic to Faculty of Science goes from 281 m to 366 m), so the
   extra walk is under 100 m.
 
+Re-checked on 2026-12-25 after adding six more residential colleges (29 places, 406 pairs): rain = 2,
+heat = 1 still gives about 98% of the most cover any combination gives (17.1% of 17.3% open-air cut, 15.8%
+of 16.1% sunny cut) for 5.0% extra walking on average, and raising either number still pushes the worst
+trip from 37% to 49% longer.
+
 Example: FSKTM to Main Library. Fastest is 1,295 m, about 16 min (88 m roofed, 25% shade). Sheltered is
 1,418 m, about 18 min (695 m roofed, 55% shade): 2 minutes more for about eight times the roof.
 
@@ -106,4 +111,4 @@ shown is the most serious one: thunderstorm, rain, heat, then UV.
   open, so Sheltered never promises shelter nobody has checked, but it also means it can only use the
   roofs we have mapped. More roof data would make it better.
 - Shade scores are estimates (0.2 to 0.9) from the map, not measured on site.
-- 12 of the 23 place pins are not verified on site yet.
+- 18 of the 29 place pins are not verified on site yet (see `known_issues` in the map file).
