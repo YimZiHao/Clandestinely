@@ -54,6 +54,26 @@ UM AI policy Level 2 (limited use). One entry per AI-assisted session that produ
 - Design decisions by Daniel/team: 5 s timeout (team NFR); shared debug key approach; classic Google button look; kept the dropdown fix on that one screen instead of changing theme colours used by other screens.
 - Verification: built with `./gradlew assembleDebug`; checked the APK is signed with the shared key. Tested on the emulator (API 37): Google sign-in opens Home; Back on Google's screen shows "Sign-in was cancelled." with no stuck spinner; rotating during sign-in still opens Home; sign out and sign back in; alert settings and health sensitivities save while signed in and survive a restart; dropdown selection readable.
 
+## 2026-12-05 to 12-09 — Ammar Kapadia — M3b Ask CuacaUM, M3a fixes
+- Tool: Claude Code
+- Prompt(s): build Ask CuacaUM to meet FR3.4–3.6 and NFR1; feed daily campus info to the AI; fix AI timeouts and a refused on-topic question.
+- Output used: Claude wrote the Ask CuacaUM code (ask/, ui/ask/), the campus notes script and tests; edits to the AI tip prompt, model and guardrail.
+- Decisions by Ammar/team: 30 questions/day limit, 36 h campus notes, peak hours 07–09 and 17–19, guests allowed, chat history not saved.
+- Verification: tested on phone by Ammar; found timeouts (fixed, now ~2.4 s), slow Malay answers (summary shown first, AI answer replaces it), an on-topic question refused (prompt widened). Unit tests pass.
+
+## 2026-12-06 — Ammar Kapadia — PM interview questions
+- Tool: Claude
+- Prompt(s): prepare interview questions for the Pembantu Mahasiswa.
+- Output used: draft question list (EN/BM) and consent script; revised after Thaya's review.
+- Verification: reviewed by Ammar and Thaya before the interviews.
+
+## 2026-12-10 — Ammar Kapadia — M3 AI tip evaluation
+- Tool: Claude Code
+- Prompt(s): set up the evaluation of 30 AI tips for usefulness and safety.
+- Output used: Claude wrote the debug tool that generates the 30 tips, the rating sheet and rubric, and a guardrail fix for a Malay false alarm found in the run.
+- Ratings: done by Ammar and Zi Hao independently; Claude did not rate.
+- Verification: ran on phone (30/30 generated, 29/30 passed guardrail, 22/30 within 5 s); tests pass.
+
 ## 2026-12-20 — Daniel — M3b Ask CuacaUM fixes (PR #46), M3 Smart Tips cache
 - Tool: Claude Code
 - Prompt(s) (summarised): which PR or issue to work on first; test PR #46; ran /code-review on PR #46; fix all the findings on a separate branch.
