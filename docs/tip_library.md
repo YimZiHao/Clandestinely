@@ -68,14 +68,14 @@ Priority 1 = the tip that always shows for that state (for that group). Bahasa M
 | `hazeunh-02` | Haze (unhealthy, AQI 151+) | Everyone | Any | 2 | If you must go outside, wear an N95 mask. Three-ply masks give only limited protection against haze. | MOH |
 | `hazeunh-03` | Haze (unhealthy, AQI 151+) | Everyone | Any | 2 | Drink plenty of water, and see a doctor if you have breathing difficulty or chest pain. | Team |
 | `hazeunh-04` | Haze (unhealthy, AQI 151+) | Asthma | Any | 1 | The air is unhealthy and you have asthma. Stay indoors as much as possible and keep your reliever inhaler close. | MOH |
-| `rain-01` | Rain | Everyone | Any | 1 | Rain is likely. Bring an umbrella and use the Driest route to stay under covered walkways. | Team |
+| `rain-01` | Rain | Everyone | Any | 1 | Rain is likely. Bring an umbrella and use the Sheltered route to stay under covered walkways. | Team |
 | `rain-02` | Rain | Everyone | Any | 2 | Don't walk through flowing water. Just 15 cm of moving water can make you fall. Turn back and find another way. | PUB |
 | `rain-03` | Rain | Everyone | Any | 2 | Floors and stairs get slippery at building entrances. Slow down and use the handrails. | Team |
 | `rain-04` | Rain | Everyone | morning, evening | 2 | Rain at peak hours slows traffic and buses around campus. Leave earlier, or wait it out indoors. | Team |
-| `rain-05` | Rain | Limited mobility | Any | 1 | Paths may be slippery or flooded. Use the Driest route, avoid ramps with standing water, and allow extra time. | Team |
+| `rain-05` | Rain | Limited mobility | Any | 1 | Paths may be slippery or flooded. Use the Sheltered route, avoid ramps with standing water, and allow extra time. | Team |
 | `rain-06` | Rain | Everyone | Any | 3 | Seen a flooded path or fallen branch? Report it in the app so others can avoid it. | Team |
 | `heat-01` | Heat | Everyone | Any | 1 | It feels like 38 °C or more. Drink water before you feel thirsty and refill your bottle. | Team |
-| `heat-02` | Heat | Everyone | Any | 2 | Take the Shadiest route and walk at an easy pace. Rest in air-conditioned buildings along the way. | Team |
+| `heat-02` | Heat | Everyone | Any | 2 | Take the Sheltered route and walk at an easy pace. Rest in air-conditioned buildings along the way. | Team |
 | `heat-03` | Heat | Everyone | Any | 2 | Dizzy, nauseous or sweating heavily? Move somewhere cool, loosen your clothing and sip cool water. | MDH |
 | `heat-04` | Heat | Everyone | Any | 2 | Confusion, slurred speech or fainting can mean heatstroke. Call 999 straight away and cool the person down. | MDH |
 | `heat-05` | Heat | Heat-sensitive | Any | 1 | Heat affects you more. Avoid walking outdoors in the hottest part of the day, and carry water and a small towel. | Team |
@@ -86,7 +86,7 @@ Priority 1 = the tip that always shows for that state (for that group). Bahasa M
 | `hazesens-04` | Haze (sensitive groups, AQI 101–150) | Asthma | Any | 2 | Wheezing, chest tightness or breathlessness getting worse? Go indoors, follow your asthma action plan, and get medical help if it doesn't improve. | Team |
 | `uv-01` | UV (index 8+) | Everyone | Any | 1 | UV is very high. Avoid direct sun around midday and walk in the shade. | WHO |
 | `uv-02` | UV (index 8+) | Everyone | Any | 2 | Outdoors for a while? Wear a hat, sunglasses and sunscreen, and reapply sunscreen after sweating. | WHO |
-| `uv-03` | UV (index 8+) | UV-sensitive | Any | 1 | Strong UV can worsen sun-sensitive skin conditions. Cover up, use sunscreen and take the Shadiest route. | WHO |
+| `uv-03` | UV (index 8+) | UV-sensitive | Any | 1 | Strong UV can worsen sun-sensitive skin conditions. Cover up, use sunscreen and take the Sheltered route. | WHO |
 | `normal-01` | Normal | Everyone | Any | 1 | No weather warnings on campus right now. Still carry a water bottle when walking between buildings. | Team |
 | `normal-02` | Normal | Everyone | morning, afternoon | 2 | Weather in KL can change quickly in the afternoon. Keep a small umbrella in your bag. | Team |
 | `normal-03` | Normal | Everyone | evening, night | 2 | Walking back late? Stick to well-lit paths and keep your phone charged. UM emergency contacts are in the Emergency tab. | Team |

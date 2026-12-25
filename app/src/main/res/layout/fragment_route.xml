@@ -55,7 +55,7 @@
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Fastest / Shadiest / Driest. Exactly one is always picked. Small side padding so "Shadiest" fits. -->
+            <!-- Fastest / Sheltered. Exactly one is always picked. -->
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/route_mode_group"
                 android:layout_width="match_parent"
@@ -77,7 +77,7 @@
                     android:text="@string/route_mode_fastest" />
 
                 <Button
-                    android:id="@+id/route_mode_shadiest"
+                    android:id="@+id/route_mode_sheltered"
                     style="?attr/materialButtonOutlinedStyle"
                     android:maxLines="1"
                     android:paddingStart="4dp"
@@ -85,18 +85,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/route_mode_shadiest" />
-
-                <Button
-                    android:id="@+id/route_mode_driest"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:maxLines="1"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/route_mode_driest" />
+                    android:text="@string/route_mode_sheltered" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <TextView
@@ -106,6 +95,16 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/route_pick_hint"
                 android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+            <!-- Week 8: why this route, e.g. "Sheltered because it's raining · Goes around 1 reported hazard" -->
+            <TextView
+                android:id="@+id/route_why"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textStyle="italic"
+                android:visibility="gone" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
