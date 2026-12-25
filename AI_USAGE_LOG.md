@@ -4,6 +4,13 @@ UM AI policy Level 2 (limited use). One entry per AI-assisted session that produ
 
 ## 2026-11-02 — Zi Hao — Project setup (Kotlin → Java switch)
 - Tool: Claude Code
+- Prompt(s): "I started this project in kotlin. Now I wanna switch to java. Help me move the changes into ClandestinelyJava"; "Push branch"; "Logged in, retry".
+- Output used: Claude moved the repo history, `README.md` and `docs/` into the new Java + XML project (created by Zi Hao in Android Studio), renamed the package `clandestinelyjava` → `clandestinely` in the Gradle files, manifest, strings, themes and example tests, and committed it as one commit on branch `switch-to-java` ("chore: switch project from Kotlin/Compose to Java/Views"). Pushed after Zi Hao signed in to GitHub again.
+- Design decisions by team: Java + XML instead of Kotlin + Compose (PROJECT_PLAN §11).
+- Verification: `./gradlew assembleDebug testDebugUnitTest` passed. Not run on an emulator in that session. Merged into `main` in PR #5.
+
+## 2026-11-08 — Daniel Vivian Menezes — M6 Onboarding
+- Tool: Claude Code
 - Prompt(s): move the Kotlin project into the new Java project; push the branch.
 - Output used: Claude moved the repo history, `README.md` and `docs/` into the Java + XML project Zi Hao created in Android Studio, renamed the package to `clandestinely`, and committed it on `switch-to-java`.
 - Decisions by team: Java + XML instead of Kotlin + Compose.
@@ -29,83 +36,65 @@ UM AI policy Level 2 (limited use). One entry per AI-assisted session that produ
 - Decisions by Zi Hao: layout from the mockup, summary wording, emoji choice. Thresholds from `docs/weather_rules.md`.
 - Verification: resources and `HomeFragment` compile. <Zi Hao to add how he tested it>
 
+## 2026-11-09 — Zi Hao — M1 Weather (Home screen layout, weather summary)
+- Tool: Claude Code
+- Prompt(s) (summarised): "how do I design this as a fragment? Just the circled part?"; constraints for each element from the mockup; text size and centring; "What's a MaterialCardView?"; card sizes and "What should i do if I want the rectangle to change size when theres an alert"; "gimme the xml file"; "follow this colour scheme using the colour already in the project"; "What's the code for my textviews to call the api using weather repository"; "all home_ can't be resolved"; "Why is AQI unavailable also why is it updated at 11 oclock"; where to store the weather summaries; "can't resolve weather_code"; "can you add emojis to the summary message?"
+- Output used:
+  - Claude wrote: `layout/home_fragment.xml` (weather card + alert/tip card, uses existing theme colours), `drawable/bg_home_outer.xml`
+  - Claude edited: `values/strings.xml` (`home_*` strings, emoji at the start of each `summary_*` string), `ui/home/HomeFragment.java` (matched Zi Hao's renamed `TV…` view ids)
+  - Explanations only (Zi Hao wrote the code): Repository → ViewModel → Fragment data flow; AQI bug (`getHazeApi()` used the forecast base URL); keeping summaries in `strings.xml` (offline, translatable); creating the `data/weather` package and `WeatherClassifier`; passing `weather_code` through `ForecastResponse` → `CurrentWeather`.
+- Design decisions by Zi Hao: Home layout from the mockup, summary wording, emoji choice. Weather thresholds come from the team's `docs/weather_rules.md`.
+- Verification: resources compiled (`./gradlew` resource check) and `HomeFragment` compiled after the id fix. <Zi Hao: add how you tested it in Android Studio>
+
 ## 2026-11-12 — Zi Hao — M1 Weather (Forecast screens, FR1.2)
 - Tool: Claude Code
-- Prompt(s): build the hourly forecast screen from mockup 4.1; bold the current hour; AQI and rain cards; 24-hour scrolling list; a 7-day daily screen with Hourly/Daily buttons; tappable columns; why Home doesn't update. Also asked for explanations (date formatting, Logcat, RecyclerView, feels-like).
-- Output used: Claude wrote the forecast fragments and adapters, `HourlyWeather`, `DailyWeather` and their layouts, and added the hourly, daily and AQI requests to `WeatherRepository`. Claude found the bug that stopped Home updating (a space in `CURRENT_FIELDS` caused HTTP 400). Bottom-nav highlight: explanation only, Zi Hao wrote the fix.
-- Decisions by Zi Hao: layout, Hourly/Daily buttons, 24 hours ahead, daily averages instead of max/min, daily AQI = worst hour, emoji and AQI wording. Zi Hao also edited the forecast layout, `MainActivity` and the `aqicard_*` strings.
-- Verification: API responses checked with `curl`. Run by Zi Hao: both screens, the buttons and tapping columns work.
+- Prompt(s) (summarised): build `forecast_fragment.xml` from mockup 4.1; add five forecast columns with time, temperature, feels-like and an emoji from the existing strings; "why didn't the values change in home fragment"; "help me code this loop" and make the current hour bold; start the app on Home after login; Back returns to Home; AQI and rain cards (with humidity and thunderstorm check, using `WeatherClassifier`); horizontal RecyclerView for 24 hours; date under the time; a new daily forecast fragment (7 days) switched with the Hourly/Daily buttons; daily average temperature and feels-like; tappable hour/day columns that update the cards; hourly and daily AQI; 😊 for good air; AQI summary line. Also asked for explanations: `SimpleDateFormat`, Logcat, why feels-like is higher than the temperature, how the RecyclerView and click listeners work, what the daily numbers mean.
+- Output used:
+  - Claude wrote: `ui/forecast/ForecastFragment.java`, `ui/forecast/DailyForecastFragment.java`, `ui/forecast/ForecastHourAdapter.java`, `ui/forecast/ForecastDayAdapter.java`, `data/model/HourlyWeather.java`, `data/model/DailyWeather.java`
+  - Claude wrote: `layout/forecast_fragment.xml` (first version), `layout/item_forecast_column.xml`, `layout/daily_forecast_fragment.xml`
+  - Claude edited: `data/repository/WeatherRepository.java` (hourly, daily and hourly-AQI requests; `publishHourly`, `publishDaily`, `toAqiMap`, `aqiAt`, `worstAqiOfDay`), `data/model/ForecastResponse.java`, `data/model/AirQualityResponse.java`, `data/remote/OpenMeteoApi.java`, `data/remote/OpenMeteoAirQualityApi.java`, `ui/home/WeatherViewModel.java` (`getHourly`, `getDaily`)
+  - Claude edited: `MainActivity.java` (Back handler that returns to Home)
+  - Bug fix found by Claude: the space in `CURRENT_FIELDS` (`" weather_code"`) made Open-Meteo return HTTP 400, so Home never updated
+  - Strings added by Claude: `forecast_*`, `emoji_*`, `emoji_air_good`
+  - Bottom nav with no tab highlighted on Home: explanation only, no code written by Claude. Claude explained why the icon disappeared with `setGroupCheckable(0, false, true)` (Forecast stayed checked, so its navy "selected" icon colour showed on the navy bar without the yellow pill) and suggested unchecking every tab instead. Zi Hao wrote the change in `MainActivity.java`.
+- Design decisions by Zi Hao: screen layout (mockup 4.1); Hourly/Daily buttons; current hour first and 24 hours ahead; daily average temperature and average feels-like instead of max/min; daily AQI = worst hour of the day; rain/AQI cards follow the tapped column; 😊 for good air; AQI summary wording. All thresholds come from the existing `WeatherClassifier` (no new ones).
+- Changed by member: Zi Hao edited `forecast_fragment.xml` (Hourly/Daily buttons, title, colours), `MainActivity.java` (opens `HomeFragment` after login and Forecast on reselect), and wrote the `aqicard_*` strings. <add any further changes you make after reviewing>
+- Verification: Open-Meteo responses checked with `curl` (hourly window, daily means, hourly AQI). Built and run in Android Studio by Zi Hao; the hourly and daily forecast screens work, the Hourly/Daily buttons switch between them, and tapping each column works. Bottom nav: on Home no tab is highlighted, and tapping a tab highlights it again (tested by Zi Hao).
 
-## 2026-11-13 — Zi Hao — M2 Alerts (WorkManager background check, FR2.1–2.3)
+## 2026-11-13 — Zi Hao — M2 Alerts (WorkManager background alert check, FR2.1–2.3)
 - Tool: Claude Code
-- Prompt(s): what's needed for M2 and WorkManager; "do all steps for me, don't build"; quiet hours; how to test the alert; why there's no second notification; write the PR message.
-- Output used: Claude wrote `AlertCheckWorker` (runs every 15 min, checks the forecast and AQI, respects quiet hours, skips repeats) and edited the Gradle file, `CuacaApp` (notification channel), strings, `WeatherRepository` and `MainActivity`. Zi Hao added the WorkManager dependency himself. Explanations of quiet hours and adb testing; Claude drafted the PR description.
-- Decisions by team: no new thresholds; 60-minute rain window from FR2.1; 15 minutes is WorkManager's minimum.
-- Verification: run by Zi Hao on the emulator: scheduled after sign-in and posted "Notified: rain" (forced with a temporary test line, removed before commit).
+- Prompt(s) (summarised): "What do I have to do for m2?"; "What do I need in WorkManager and where is it"; "what is left to do for work manager?"; "do all steps for me. Don't build"; a pasted Logcat output; "is there quite hours?"; (2026-11-15) "How do I test this alert?"; "where should I set the state?"; adb `jobscheduler` errors; "There's no notification the second time"; "shouldn't a card pop out when theres an alert?"; "write me a pr message which includes What? in bold and How to Test? also in bold".
+- Output used:
+  - Zi Hao added the WorkManager entries to `gradle/libs.versions.toml` himself, following Claude's explanation.
+  - Claude wrote: `alerts/AlertCheckWorker.java` (every 15 min: loads `AlertPrefs`, fetches the hourly forecast and AQI, classifies with the existing `WeatherClassifier`, skips repeats, respects quiet hours, posts the notification)
+  - Claude edited: `app/build.gradle.kts` (`implementation(libs.androidx.work)`), `CuacaApp.java` ("Weather alerts" notification channel), `values/strings.xml` (channel and notification strings), `data/repository/WeatherRepository.java` (public `LAT`, `LON`, `TIMEZONE` so the worker checks the same place), `MainActivity.java` (schedules the worker after sign-in)
+  - Explanations: how quiet hours work, testing with `adb shell cmd jobscheduler run -f -n androidx.work.systemjobscheduler …`, why forced runs were skipped ("executed before schedule"), heads-up notifications need `IMPORTANCE_HIGH`. Claude drafted the PR description for `feature/m2`.
+- Design decisions: no new thresholds (states come from `WeatherClassifier` / `docs/weather_rules.md`); 60-minute rain window from FR2.1; 15-minute interval is WorkManager's minimum.
+- Verification: Claude checked the worker's two API requests against Open-Meteo (no build, as asked). Zi Hao ran it on the emulator: the worker was scheduled after sign-in, ran, and posted "Notified: rain" (Logcat, 2026-11-15), using a temporary test line Zi Hao added to force the state (removed before commit). <Zi Hao: add any further changes>
 
-## 2026-11-18 — Zi Hao — M1 Weather (empty Home card on Ammar's phone)
+## 2026-11-18 — Zi Hao — M1 Weather (debugging empty Home card on Ammar's phone)
 - Tool: Claude Code
-- Prompt(s): the Home weather card is empty on Ammar's phone (Samsung, Android 17); resolve a `.gitignore` conflict; where to put debug logs; what `Throwable t` is; pasted Logcat output.
-- Output used: Claude resolved the `.gitignore` conflict (Zi Hao made the merge commit). Explanations only: traced the data flow and read the logs (data reached Home; the text view had zero width). Zi Hao added the debug lines.
-- Verification: logs from Ammar's phone showed the data arriving. <Zi Hao to add the final fix and who made it>
+- Prompt(s) (summarised): "This happened on Ammar's phone" (screenshot of the empty Home weather card); a pasted bug summary (Samsung SM-A566B, Android 17); "resolve the .gitignore conflict"; "wheres weatherviewmodel?"; "where is forecast onResponse"; "Log.d("WX", "AQI failed: " + t); What's t and where should I put this?"; two pasted Logcat outputs.
+- Output used:
+  - Claude resolved the `.gitignore` merge conflict (both sides added the same `appInsightsSettings.xml` rule; kept the `main` version). Zi Hao made the merge commit.
+  - Explanations only: traced `WeatherViewModel` → `refresh()` → forecast/AQI callbacks → `publish()` → `showWeather()`; where to put the `Log.d("WX", …)` debug lines (Zi Hao added them); what Retrofit's `Throwable t` is; reading the logs (data reached Home; the TextView measured zero width).
+- Verification: debug logs from Ammar's phone showed the weather data arriving and `setText` running. The root cause wasn't confirmed in this session. <Zi Hao: add the final fix and who made it>
 
 ## 2026-12-04 — Daniel Vivian Menezes — M6 Sign-in, M6 Settings, M3 AI timeout
 - Tool: Claude Code
-- Prompt(s): fix Google sign-in so it works on every teammate's build; set the AI tip timeout to 5 s (team NFR); use the classic Google button; fix the stuck spinner after backing out; fix the dropdown; then /code-review and /simplify.
-- Output used: Claude added a shared debug key, switched sign-in to Google's button flow, moved sign-in into a ViewModel (fixes the stuck spinner), made the standard Google button and a readable dropdown highlight, and changed the AI timeout to 5 s. Daniel registered the key in Firebase and replaced `google-services.json` himself.
-- Decisions by Daniel/team: 5 s timeout; shared debug key; classic button look; dropdown fix on one screen only.
-- Verification: build passes; APK signed with the shared key. Tested on the emulator: sign-in, cancel, rotate, sign out and in, settings save and survive a restart.
+- Prompt(s) (summarised): fix Google sign-in so it works on every teammate's build, not just one; set the AI tip timeout to 5 s to match the AI response time NFR the team chose; "this pops up when i click the sign in with google button, fix it and make it so the ui is fixed too (ie. the classic sign in with google button)"; "backing out while signing in makes it load permanently below the sign in button"; "fix the dropdown too"; then ran /code-review ("just fix the important ones") and /simplify.
+- Output used:
+  - `app/debug.keystore` (new shared debug key) and the debug `signingConfigs` block in `app/build.gradle.kts`, so every debug build has the same SHA-1. Daniel registered its SHA-1/SHA-256 in the Firebase console and replaced `app/google-services.json` himself.
+  - `auth/AuthRepository.java`: switched to `GetSignInWithGoogleOption` (Google's button flow), which works even with no Google account on the phone; accepts both Google ID token credential types.
+  - `ui/signin/SignInViewModel.java` (new) and `ui/signin/SignInActivity.java`: sign-in runs in the ViewModel, so the result still arrives after backing out of Google's screen or rotating the phone (fixes the stuck spinner).
+  - `layout/activity_sign_in.xml`, `drawable/ic_google_logo.xml` (new): standard "Sign in with Google" button (white, grey border, G logo, uses the existing `Onb.Button` style); guest button is outlined so it shows in light and dark mode.
+  - `layout/fragment_settings.xml`, `color/dropdown_selected_item.xml` (new): readable highlight for the selected rain warning time in the alerts dropdown.
+  - `tips/ai/AiTipRepository.java` and `docs/ai_tip_prompt_design.md`: timeout 10 s → 5 s.
+- Design decisions by Daniel/team: 5 s timeout (team NFR); shared debug key approach; classic Google button look; kept the dropdown fix on that one screen instead of changing theme colours used by other screens.
+- Verification: built with `./gradlew assembleDebug`; checked the APK is signed with the shared key. Tested on the emulator (API 37): Google sign-in opens Home; Back on Google's screen shows "Sign-in was cancelled." with no stuck spinner; rotating during sign-in still opens Home; sign out and sign back in; alert settings and health sensitivities save while signed in and survive a restart; dropdown selection readable.
 
-## 2026-12-05 to 12-09 — Ammar Kapadia — M3b Ask CuacaUM, M3a fixes
+## 2026-12-18 — Zi Hao — Week 10 diagrams (architecture, integration, demo scenario, routing)
 - Tool: Claude Code
-- Prompt(s): build Ask CuacaUM to meet FR3.4–3.6 and NFR1; feed daily campus info to the AI; fix AI timeouts and a refused on-topic question.
-- Output used: Claude wrote the Ask CuacaUM code (`ask/`, `ui/ask/`), the campus notes script and tests; edits to the AI tip prompt, model and guardrail.
-- Decisions by Ammar/team: 30 questions/day limit, 36 h campus notes, peak hours 07–09 and 17–19, guests allowed, chat history not saved.
-- Verification: tested on phone by Ammar; found timeouts (fixed, now ~2.4 s), slow Malay answers (summary shown first, AI answer replaces it), an on-topic question refused (prompt widened). Unit tests pass.
-
-## 2026-12-06 — Ammar Kapadia — PM interview questions
-- Tool: Claude
-- Prompt(s): prepare interview questions for the Pembantu Mahasiswa.
-- Output used: draft question list (EN/BM) and consent script; revised after Thaya's review.
-- Verification: reviewed by Ammar and Thaya before the interviews.
-
-## 2026-12-10 — Ammar Kapadia — M3 AI tip evaluation
-- Tool: Claude Code
-- Prompt(s): set up the evaluation of 30 AI tips for usefulness and safety.
-- Output used: Claude wrote the debug tool that generates the 30 tips, the rating sheet and rubric, and a guardrail fix for a Malay false alarm found in the run.
-- Ratings: done by Ammar and Zi Hao independently; Claude did not rate.
-- Verification: ran on phone (30/30 generated, 29/30 passed guardrail, 22/30 within 5 s); tests pass.
-
-## 2026-12-18 — Zi Hao — Week 10 diagrams
-- Tool: Claude Code
-- Prompt(s): draft the Week 10 diagrams from the project, each with a draw.io link to edit.
-- Output used: draft diagrams (architecture, integration, demo scenario, routing), their generator script and `LINKS.md`. Every box comes from existing classes and docs; no new thresholds or weights; features not yet built are drawn as dashed red boxes.
-- Verification: each link opened in draw.io and checked. <Zi Hao to add his changes; Daya to review the routing diagram>
-
-## 2026-12-20 — Daniel Vivian Menezes — M3b Ask CuacaUM fixes (PR #46), Smart Tips cache
-- Tool: Claude Code
-- Prompt(s): test PR #46; run /code-review on it; fix all findings on a separate branch.
-- Output used: Claude logged which safety category blocks an answer and raised two safety thresholds; started forecast hours from the current time; read health flags from the profile; improved offline time handling (EN + BM); fixed cut-off example chips; stopped peak-hour tips being shared through the cache; added tests.
-- Decisions by Daniel: review first, then fix in one pass; cache key format unchanged.
-- Verification: build and 111 unit tests pass. On the emulator: 8 of 8 questions got an AI answer (3 of 6 were blocked before); offline answers correct; chips fit. Profile health flags not tested on a device.
-
-## 2026-12-20 — Daniel Vivian Menezes — M3 AI tip evaluation fixes (PR #47)
-- Tool: Claude Code
-- Prompt(s): test PR #47; run /code-review on it; fix both findings.
-- Output used: Claude replaced the guardrail's skip-small-words fix (it let an unsafe Malay storm tip pass) with explicit "elakkan daripada"-style negations, and made the evaluation stop when the Tips screen closes or rotates; added tests.
-- Decisions by Daniel: review before merging; fix both findings on the PR branch.
-- Verification: build and 107 unit tests pass. On the emulator: the 30-tip run finished (28 of 30 passed) and shared the CSV; leaving or rotating stopped all requests.
-
-## 2026-12-20 — Daniel Vivian Menezes — M7 Emergency Info fixes (PR #52), Tips preview chip
-- Tool: Claude Code
-- Prompt(s): review PR #52 and fix the blank preview chip; run TalkBack and large-text checks; fix "UM SECURITY" breaking mid-word; check issues #33, #35, #49, #50; draft the test log from Arieth's notes; fix what's left.
-- Output used: Claude fixed the preview chip in dark mode; stacked the SOS buttons when labels don't fit; made the SOP card arrow say Collapse/Tutup; set 48dp card headers; fixed Malay strings; cleaned `.gitignore`; drafted `docs/test_log.md`.
-- Decisions by Daniel: fixes on PR #52; stack buttons only when needed (chosen from three options). Malay wording to be checked by Arieth.
-- Verification: build and 107 unit tests pass. On the emulator: chips readable, buttons and cards correct at large text in EN and BM. TalkBack checked through the accessibility tree only; real-phone listening still to do.
-
-## 2026-12-23 — Daniel Vivian Menezes — Crash fixes and code cleanup, all modules (PR #53)
-- Tool: Claude Code
-- Prompt(s): stress test the app, fix crashes, and cut the codebase by about half without changing features; check Ask CuacaUM; test with a Google account; open the PR.
-- Output used: Claude fixed crashes on missing forecast values, bad replies and taps while closing; merged the forecast screens into one; shared the Gemini setup between Smart Tips and Ask CuacaUM (prompts unchanged); moved repeated layout code into styles; kept one copy of the campus map; removed unused code and resources; added tests.
-- Decisions by Daniel: no feature changes; approved each commit. Routing weights, thresholds and prompts unchanged.
-- Verification: build, lint and 110 unit tests pass. 45 screens compared with the old build; background kills, fast tab switching and 10,500 random inputs gave no crashes. Signed-in features work. Not tested: sending a hazard report, a real phone, a release build.
+- Prompt(s): "Based on the project, can you draft the diagrams needed for my week 10 sprint? Connect to draw.io make sure every diagram has a draw.io link that I can use to edit"
+- Output used: `docs/diagrams/build_diagrams.py` (generator), `docs/diagrams/1_architecture.drawio`, `2_integration.drawio`, `3_demo_sequence.drawio`, `4_routing.drawio`, `docs/diagrams/LINKS.md` (draw.io edit links). Drafts only. Every box was taken from existing classes, `docs/weather_rules.md` and `docs/firestore_schema.md`. No new thresholds or weights; routing weights are shown as symbols, with the in-code placeholder values marked as placeholders. Items not yet in the code (auto-recommend route mode, hazard edge penalty, "why this route" chip) are drawn as dashed red boxes.
+- Verification: XML parsed, and each link opened in app.diagrams.net and checked for layout. <Zi Hao: add what you changed in draw.io; Daya to review diagram 4 before the report>
